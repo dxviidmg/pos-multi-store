@@ -6,6 +6,7 @@ import CustomButton from "../../ui/Button/Button";
 import CardGallery from "../../ui/CardGallery/CardGallery";
 import ViewModeToggle from "../../ui/ViewModeToggle/ViewModeToggle";
 import PageHeader from "../../ui/PageHeader";
+import LabelValue from "../../ui/LabelValue/LabelValue";
 import StoreProductGridCard from "./StoreProductGridCard";
 import StockRequestAlert from "../StockRequestAlert/StockRequestAlert";
 import CodeNameSearchBar, { hasProductFilters } from "../shared/CodeNameSearchBar";
@@ -19,6 +20,7 @@ import { useUser } from "../../../context/UserContext";
 import { useViewModePreference } from "../../../hooks/useViewModePreference";
 import { useCodeNameSearch } from "../../../hooks/useCodeNameSearch";
 import { useScrollPreservingUpsert } from "../../../hooks/useScrollPreservingUpsert";
+import { formatNumber } from "../../../utils/currency";
 import { isSeller } from "../../../constants/routeAccess";
 import { STORAGE_KEYS } from "../../../constants/storageKeys";
 import { PRODUCT_VIEW_OPTIONS } from "../../../constants";
@@ -40,6 +42,11 @@ const StoreProductList = () => {
   const [showAlert, setShowAlert] = useState(true);
 
   const handleUpdateStoreProductList = useScrollPreservingUpsert(setStoreProducts);
+
+  const totalStock = useMemo(
+    () => storeProducts.reduce((sum, row) => sum + (Number(row.stock) || 0), 0),
+    [storeProducts]
+  );
 
   const columns = useMemo(() => [
     ...STORE_PRODUCT_BASE_COLUMNS,
@@ -115,6 +122,12 @@ const StoreProductList = () => {
               data={storeProducts}
               columns={columns}
             />
+          )}
+
+          {!loading && storeProducts.length > 0 && (
+            <LabelValue label="Stock total" sx={{ mt: 2, textAlign: "right" }}>
+              {formatNumber(totalStock, { maximumFractionDigits: 3 })}
+            </LabelValue>
           )}
         </Grid>
       </Grid>
