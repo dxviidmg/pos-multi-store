@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Grid } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SaveIcon from "@mui/icons-material/Save";
+import { SaveActionIcon } from "../../ui/Icons/actionIcons";
 import CustomModal, { ModalBody } from "../../ui/Modal/Modal";
 import DataTable from "../../ui/DataTable/DataTable";
 import CustomButton from "../../ui/Button/Button";
@@ -117,7 +117,7 @@ const StoreProductLogsModal = ({ isOpen, logs: logsData, onClose, onUpdate }) =>
                 />
               </Grid>
               <Grid item xs={12} md={6}>
-                <CustomButton onClick={handleCreateAdjustStock} fullWidth startIcon={<SaveIcon />}>
+                <CustomButton onClick={handleCreateAdjustStock} fullWidth startIcon={<SaveActionIcon />}>
                   {isUnchanged ? "Confirmar" : "Modificar"}
                 </CustomButton>
               </Grid>

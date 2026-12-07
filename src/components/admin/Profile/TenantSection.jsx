@@ -2,7 +2,9 @@ import React, { useState } from "react";
 import { Box, Grid, Switch, Typography } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
 import CustomButton from "../../ui/Button/Button";
-import { Business, Save, Settings } from "@mui/icons-material";
+import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
+import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+import { SaveActionIcon } from "../../ui/Icons/actionIcons";
 import ProfileCard from "./ProfileCard";
 import { updateTenant } from "../../../api/tenants";
 import { formatLongDate } from "../../../utils/date";
@@ -51,7 +53,7 @@ const TenantSection = ({ tenantId, tenant }) => {
   return (
     <>
       <Grid item xs={12} md={6}>
-        <ProfileCard icon={Business} title="Información del negocio" description="Datos generales de tu cuenta" delay={0}>
+        <ProfileCard icon={BusinessOutlinedIcon} title="Información del negocio" description="Datos generales de tu cuenta" delay={0}>
           <TextField
             fullWidth
             label="Nombre del negocio"
@@ -74,12 +76,12 @@ const TenantSection = ({ tenantId, tenant }) => {
 
       <Grid item xs={12} md={6}>
         <ProfileCard
-          icon={Settings}
+          icon={SettingsOutlinedIcon}
           title="Configuraciones"
           description="Cómo se comporta tu negocio"
           delay={30}
           action={
-            <CustomButton startIcon={<Save />} onClick={handleSave} disabled={saving} fullWidth>
+            <CustomButton startIcon={<SaveActionIcon />} onClick={handleSave} disabled={saving} fullWidth>
               Guardar datos del negocio
             </CustomButton>
           }

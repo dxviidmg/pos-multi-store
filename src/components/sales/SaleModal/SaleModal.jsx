@@ -5,7 +5,7 @@ import SimpleTable from "../../ui/SimpleTable/SimpleTable";
 import { useCancelSale } from "../../../hooks/useSaleMutations";
 import { Box, Grid, Checkbox, FormControlLabel, Typography } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { formatCurrency } from "../../../utils/currency";
 import { SALE_TYPES } from "../../../constants";
 
@@ -194,7 +194,7 @@ const SaleModal = ({ isOpen, sale, onClose, onUpdate }) => {
                   fullWidth
                   onClick={handleSaveClient}
                   disabled={disabledButton()}
-                  startIcon={<ShoppingCartIcon />}
+                  startIcon={<ShoppingCartOutlinedIcon />}
                 >
                   {isReservation ? "Cancelar apartado" : totalCancel ? "Cancelar venta" : "Devolver productos"}
                 </CustomButton>

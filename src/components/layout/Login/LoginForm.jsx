@@ -2,9 +2,9 @@ import React from "react";
 import { Alert, CircularProgress, Stack } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
 import CustomButton from "../../ui/Button/Button";
-import PersonAddIcon from "@mui/icons-material/PersonAdd";
-import LoginIcon from "@mui/icons-material/Login";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
+import PersonAddOutlinedIcon from "@mui/icons-material/PersonAddOutlined";
+import LoginOutlinedIcon from "@mui/icons-material/LoginOutlined";
+import ErrorOutlineOutlinedIcon from "@mui/icons-material/ErrorOutlineOutlined";
 import { colors } from "../../../theme/colors";
 import {
   desktopLabelSx, mobileInputSx,
@@ -40,7 +40,7 @@ const LoginForm = ({
   return (
     <>
       {error && (
-        <Alert severity="error" variant="filled" icon={<ErrorOutlineIcon fontSize="small" />} sx={{ mb: 3 }}>
+        <Alert severity="error" variant="filled" icon={<ErrorOutlineOutlinedIcon fontSize="small" />} sx={{ mb: 3 }}>
           {error}
         </Alert>
       )}
@@ -62,14 +62,14 @@ const LoginForm = ({
 
         <CustomButton type="submit" fullWidth
           disabled={isLoading || isFormEmpty}
-          startIcon={isLoading ? <CircularProgress size={18} sx={{ color: styles.spinnerColor }} /> : <LoginIcon />}
+          startIcon={isLoading ? <CircularProgress size={18} sx={{ color: styles.spinnerColor }} /> : <LoginOutlinedIcon />}
           sx={styles.primaryButton}
         >
           {isLoading ? "Iniciando sesión…" : "Iniciar sesión"}
         </CustomButton>
 
         <CustomButton onClick={onRegister} fullWidth
-          variant="outlined" startIcon={<PersonAddIcon />}
+          variant="outlined" startIcon={<PersonAddOutlinedIcon />}
           sx={styles.secondaryButton}
         >
           Crear mi negocio

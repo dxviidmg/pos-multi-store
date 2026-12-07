@@ -7,9 +7,7 @@ import LabelValue from "../../ui/LabelValue/LabelValue";
 import { formatCurrency } from "../../../utils/currency";
 import { isOwner } from "../../../constants/routeAccess";
 import { PAYMENT_METHOD_OPTIONS } from "../../../constants";
-import RestartAltOutlinedIcon from "@mui/icons-material/RestartAltOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import LockResetOutlinedIcon from "@mui/icons-material/LockResetOutlined";
+import { EditActionIcon, PasswordActionIcon, RemoveAllActionIcon } from "../../ui/Icons/actionIcons";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 
 const stop = (event) => event.stopPropagation();
@@ -40,12 +38,12 @@ const CardBody = ({ filter, store, props }) => {
         {isOwner(user) && manager && (
           <Box sx={{ display: "flex", gap: 1 }}>
             <CustomTooltip text="Editar usuario">
-              <CustomButton onClick={() => handleOpenEditUser(manager.id)} startIcon={<EditOutlinedIcon />}>
+              <CustomButton onClick={() => handleOpenEditUser(manager.id)} startIcon={<EditActionIcon />}>
                 Editar
               </CustomButton>
             </CustomTooltip>
             <CustomTooltip text="Cambiar contraseña">
-              <CustomButton onClick={() => handleOpenChangePassword(manager.id)} startIcon={<LockResetOutlinedIcon />}>
+              <CustomButton onClick={() => handleOpenChangePassword(manager.id)} startIcon={<PasswordActionIcon />}>
                 Contraseña
               </CustomButton>
             </CustomTooltip>
@@ -100,7 +98,7 @@ const CardBody = ({ filter, store, props }) => {
     if (!isOwner(user)) return null;
     return (
       <CustomTooltip text="Vaciar stock de la tienda">
-        <CustomButton onClick={() => handleResetStore(store.id, store.name)} startIcon={<RestartAltOutlinedIcon />}>
+        <CustomButton onClick={() => handleResetStore(store.id, store.name)} startIcon={<RemoveAllActionIcon />}>
           Vaciar stock
         </CustomButton>
       </CustomTooltip>

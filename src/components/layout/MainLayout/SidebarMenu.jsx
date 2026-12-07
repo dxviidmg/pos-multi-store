@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Collapse, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
-import ExpandLess from "@mui/icons-material/ExpandLess";
-import ExpandMore from "@mui/icons-material/ExpandMore";
+import ExpandLessOutlinedIcon from "@mui/icons-material/ExpandLessOutlined";
+import ExpandMoreOutlinedIcon from "@mui/icons-material/ExpandMoreOutlined";
 import { colors } from "../../../theme/colors";
 import { getMenuIcon, MENU_ACTIONS } from "./menuConfig";
 import StoreSwitcherItems from "./StoreSwitcherItems";
@@ -86,7 +86,7 @@ const SidebarMenu = ({
               secondaryTypographyProps={secondaryTextProps}
               sx={textSx}
             />
-            {expanded && (openMenus[item.label] ? <ExpandLess sx={expandIconSx} /> : <ExpandMore sx={expandIconSx} />)}
+            {expanded && (openMenus[item.label] ? <ExpandLessOutlinedIcon sx={expandIconSx} /> : <ExpandMoreOutlinedIcon sx={expandIconSx} />)}
           </ListItemButton>
         </ListItem>
         {expanded && (

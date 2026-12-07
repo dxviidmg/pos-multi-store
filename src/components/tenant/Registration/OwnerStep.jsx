@@ -1,8 +1,8 @@
 import React from "react";
 import { Grid, Box } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import ArrowForwardOutlinedIcon from "@mui/icons-material/ArrowForwardOutlined";
+import { BackActionIcon } from "../../ui/Icons/actionIcons";
 import CustomButton from "../../ui/Button/Button";
 import { inputSx, primaryButtonSx, secondaryButtonSx } from "./Registration.styles";
 
@@ -65,7 +65,7 @@ const OwnerStep = ({ formData, onChange, isValid, onBack, onNext }) => (
     <Box sx={{ display: "flex", gap: 1.5, mt: 2.5 }}>
       <CustomButton
         onClick={onBack}
-        startIcon={<ArrowBackIcon sx={{ fontSize: "16px !important" }} />}
+        startIcon={<BackActionIcon sx={{ fontSize: "16px !important" }} />}
         sx={secondaryButtonSx}
       >
         Atrás
@@ -74,7 +74,7 @@ const OwnerStep = ({ formData, onChange, isValid, onBack, onNext }) => (
         onClick={onNext}
         disabled={!isValid}
         fullWidth
-        endIcon={<ArrowForwardIcon sx={{ fontSize: "18px !important" }} />}
+        endIcon={<ArrowForwardOutlinedIcon sx={{ fontSize: "18px !important" }} />}
         sx={primaryButtonSx}
       >
         Continuar

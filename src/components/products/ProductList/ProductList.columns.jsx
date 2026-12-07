@@ -1,10 +1,9 @@
 import React from "react";
 import CustomButton from "../../ui/Button/Button";
 import CustomTooltip from "../../ui/Tooltip";
-import EditIcon from "@mui/icons-material/Edit";
-import ChecklistIcon from "@mui/icons-material/Checklist";
-import HistoryIcon from "@mui/icons-material/History";
-import CameraAltIcon from "@mui/icons-material/CameraAlt";
+import { EditActionIcon, HistoryActionIcon } from "../../ui/Icons/actionIcons";
+import ChecklistOutlinedIcon from "@mui/icons-material/ChecklistOutlined";
+import CameraAltOutlinedIcon from "@mui/icons-material/CameraAltOutlined";
 import { formatCurrency } from "../../../utils/utils";
 
 /**
@@ -31,23 +30,23 @@ export const getProductColumns = ({ owner, seller, onEdit, onCameraPhoto, onPric
       <>
         <CustomTooltip text="Editar producto">
           <CustomButton onClick={() => onEdit(row)}>
-            <EditIcon />
+            <EditActionIcon />
           </CustomButton>
         </CustomTooltip>
         <CustomTooltip text="Tomar foto">
           <CustomButton onClick={() => onCameraPhoto(row)}>
-            <CameraAltIcon />
+            <CameraAltOutlinedIcon />
           </CustomButton>
         </CustomTooltip>
         <CustomTooltip text="Historial de precios">
           <CustomButton onClick={() => onPriceLogs(row)}>
-            <HistoryIcon />
+            <HistoryActionIcon />
           </CustomButton>
         </CustomTooltip>
         {owner && (
           <CustomTooltip text="Mostrar stock en todas las tiendas y almacenes">
             <CustomButton onClick={() => onStoreStock(row)}>
-              <ChecklistIcon />
+              <ChecklistOutlinedIcon />
             </CustomButton>
           </CustomTooltip>
         )}

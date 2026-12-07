@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Box, IconButton, Typography } from "@mui/material";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import ChevronLeftOutlinedIcon from "@mui/icons-material/ChevronLeftOutlined";
+import ChevronRightOutlinedIcon from "@mui/icons-material/ChevronRightOutlined";
 import CustomTooltip from "../../ui/Tooltip";
 import ProductCard from "./ProductCard";
 import { MOVEMENT_TYPES } from "../../../constants";
@@ -75,7 +75,7 @@ const ProductCarousel = ({ products = [], onSelect, movementType }) => {
           aria-label="Anterior"
           sx={{ ...ARROW_SX, left: -6 }}
         >
-          <ChevronLeftIcon />
+          <ChevronLeftOutlinedIcon />
         </IconButton>
       </CustomTooltip>
 
@@ -114,7 +114,7 @@ const ProductCarousel = ({ products = [], onSelect, movementType }) => {
           aria-label="Siguiente"
           sx={{ ...ARROW_SX, right: -6 }}
         >
-          <ChevronRightIcon />
+          <ChevronRightOutlinedIcon />
         </IconButton>
       </CustomTooltip>
     </Box>

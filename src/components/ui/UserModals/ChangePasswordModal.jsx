@@ -1,6 +1,8 @@
 import { Grid, IconButton, InputAdornment, Alert } from "@mui/material";
 import { TextField } from "../Field/Field";
-import { CheckCircle, Visibility, VisibilityOff } from "@mui/icons-material";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import CustomModal from "../Modal/Modal";
 import CustomButton from "../Button/Button";
 import CustomTooltip from "../Tooltip";
@@ -34,7 +36,7 @@ const ChangePasswordModal = ({ open, onClose, passwordData, onChange, onSave, sh
                     <InputAdornment position="end">
                       <CustomTooltip text={showPasswords.current ? "Ocultar contraseña" : "Mostrar contraseña"} position="top">
                         <IconButton onClick={() => onToggleVisibility('current')} edge="end" size="small" aria-label={showPasswords.current ? "Ocultar contraseña" : "Mostrar contraseña"}>
-                          {showPasswords.current ? <VisibilityOff /> : <Visibility />}
+                          {showPasswords.current ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
                         </IconButton>
                       </CustomTooltip>
                     </InputAdornment>
@@ -57,7 +59,7 @@ const ChangePasswordModal = ({ open, onClose, passwordData, onChange, onSave, sh
                     <InputAdornment position="end">
                       <CustomTooltip text={showPasswords.new ? "Ocultar contraseña" : "Mostrar contraseña"} position="top">
                         <IconButton onClick={() => onToggleVisibility('new')} edge="end" size="small" aria-label={showPasswords.new ? "Ocultar contraseña" : "Mostrar contraseña"}>
-                          {showPasswords.new ? <VisibilityOff /> : <Visibility />}
+                          {showPasswords.new ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
                         </IconButton>
                       </CustomTooltip>
                     </InputAdornment>
@@ -80,11 +82,11 @@ const ChangePasswordModal = ({ open, onClose, passwordData, onChange, onSave, sh
                   endAdornment: (
                     <InputAdornment position="end">
                       {confirmState === "match" && (
-                        <CheckCircle color="success" fontSize="small" aria-hidden="true" sx={{ mr: 0.5 }} />
+                        <CheckCircleOutlinedIcon color="success" fontSize="small" aria-hidden="true" sx={{ mr: 0.5 }} />
                       )}
                       <CustomTooltip text={showPasswords.confirm ? "Ocultar contraseña" : "Mostrar contraseña"} position="top">
                         <IconButton onClick={() => onToggleVisibility('confirm')} edge="end" size="small" aria-label={showPasswords.confirm ? "Ocultar contraseña" : "Mostrar contraseña"}>
-                          {showPasswords.confirm ? <VisibilityOff /> : <Visibility />}
+                          {showPasswords.confirm ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
                         </IconButton>
                       </CustomTooltip>
                     </InputAdornment>

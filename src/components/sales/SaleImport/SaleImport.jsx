@@ -1,6 +1,6 @@
 import React from "react";
 import { Grid } from "@mui/material";
-import DownloadIcon from "@mui/icons-material/Download";
+import { DownloadActionIcon } from "../../ui/Icons/actionIcons";
 import CustomButton from "../../ui/Button/Button";
 import { CustomSpinner } from "../../ui/Spinner/Spinner";
 import PageHeader from "../../ui/PageHeader";
@@ -43,7 +43,7 @@ const SaleImport = () => {
 
       <Grid item xs={12} className="card" sx={{ mb: "1.5rem" }}>
         <PageHeader title="Importar ventas">
-          <CustomButton fullWidth href={URL_TEMPLATE} startIcon={<DownloadIcon />}>Descargar plantilla</CustomButton>
+          <CustomButton fullWidth href={URL_TEMPLATE} startIcon={<DownloadActionIcon />}>Descargar plantilla</CustomButton>
         </PageHeader>
 
         <ImportStepper hasFile={!!formData.file} validated={!!validationResult} />

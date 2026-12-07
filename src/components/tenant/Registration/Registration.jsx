@@ -5,7 +5,7 @@ import { useMercadoPago } from "../../../hooks/useMercadoPago";
 import AuthLayout from "../../layout/AuthLayout/AuthLayout";
 import CustomButton from "../../ui/Button/Button";
 import { Box, Typography, CircularProgress, Alert } from "@mui/material";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { BackActionIcon } from "../../ui/Icons/actionIcons";
 import { checkTenantExists, getAvailablePlans } from "../../../api/registration";
 import { formatCurrency } from "../../../utils/utils";
 import { secondaryButtonSx } from "./Registration.styles";
@@ -227,7 +227,7 @@ const Registration = () => {
                   {!paymentSubmitting && (
                     <CustomButton
                       onClick={handleBackFromPayment}
-                      startIcon={<ArrowBackIcon sx={{ fontSize: "16px !important" }} />}
+                      startIcon={<BackActionIcon sx={{ fontSize: "16px !important" }} />}
                       sx={{ mt: 2, ...secondaryButtonSx }}
                     >
                       Atrás

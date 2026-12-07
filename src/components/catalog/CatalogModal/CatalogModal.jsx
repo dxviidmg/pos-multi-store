@@ -4,7 +4,7 @@ import CustomButton from "../../ui/Button/Button";
 import { useForm } from "../../../hooks/useForm";
 import { Grid } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SaveIcon from "@mui/icons-material/Save";
+import { AddActionIcon, SaveActionIcon } from "../../ui/Icons/actionIcons";
 
 const INITIAL_VALUES = { name: "" };
 
@@ -58,7 +58,7 @@ const CatalogModal = ({ isOpen, item, onClose, useCreate, useUpdate, entityLabel
                 fullWidth
                 onClick={handleSubmit}
                 disabled={values.name === "" || isLoading}
-                startIcon={<SaveIcon />}
+                startIcon={values.id ? <SaveActionIcon /> : <AddActionIcon />}
               >
                 {isLoading ? "Guardando..." : values.id ? "Actualizar" : "Crear"}
               </CustomButton>

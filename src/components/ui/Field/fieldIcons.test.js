@@ -1,6 +1,6 @@
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import AttachMoneyOutlinedIcon from "@mui/icons-material/AttachMoneyOutlined";
 import NotesOutlinedIcon from "@mui/icons-material/NotesOutlined";
@@ -16,8 +16,8 @@ describe("getFieldIcon", () => {
     ["Contraseña", LockOutlinedIcon],
     ["Nueva contraseña", LockOutlinedIcon],
     ["Teléfono", PhoneOutlinedIcon],
-    ["Nombre", PersonOutlineIcon],
-    ["Apellidos", PersonOutlineIcon],
+    ["Nombre", PersonOutlineOutlinedIcon],
+    ["Apellidos", PersonOutlineOutlinedIcon],
     ["Monto", AttachMoneyOutlinedIcon],
     ["Precio mayoreo", AttachMoneyOutlinedIcon],
     ["Fecha de inicio", CalendarTodayOutlinedIcon],

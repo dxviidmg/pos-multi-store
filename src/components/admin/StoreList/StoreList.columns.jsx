@@ -5,9 +5,7 @@ import { formatCurrency } from "../../../utils/currency";
 import { isOwner } from "../../../constants/routeAccess";
 import { PAYMENT_METHOD_OPTIONS } from "../../../constants";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
-import RestartAltOutlinedIcon from "@mui/icons-material/RestartAltOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import LockResetOutlinedIcon from "@mui/icons-material/LockResetOutlined";
+import { EditActionIcon, PasswordActionIcon, RemoveAllActionIcon } from "../../ui/Icons/actionIcons";
 
 // Columnas visibles por filtro rápido (se respeta el orden de la definición)
 const PAYMENT_LABELS = PAYMENT_METHOD_OPTIONS.map(({ label }) => label);
@@ -91,7 +89,7 @@ const getAdminColumns = ({ user, handleOpenEditUser, handleOpenChangePassword })
           name: "Editar usuario",
           cell: (row) => row.manager?.username ? (
             <CustomTooltip text="Editar usuario">
-              <CustomButton onClick={() => handleOpenEditUser(row.manager.id)}><EditOutlinedIcon /></CustomButton>
+              <CustomButton onClick={() => handleOpenEditUser(row.manager.id)}><EditActionIcon /></CustomButton>
             </CustomTooltip>
           ) : "-",
         },
@@ -99,7 +97,7 @@ const getAdminColumns = ({ user, handleOpenEditUser, handleOpenChangePassword })
           name: "Cambiar contraseña",
           cell: (row) => row.manager?.username ? (
             <CustomTooltip text="Cambiar contraseña">
-              <CustomButton onClick={() => handleOpenChangePassword(row.manager.id)}><LockResetOutlinedIcon /></CustomButton>
+              <CustomButton onClick={() => handleOpenChangePassword(row.manager.id)}><PasswordActionIcon /></CustomButton>
             </CustomTooltip>
           ) : "-",
         },
@@ -131,7 +129,7 @@ const getActionColumns = ({ user, handleSelectStore, handleResetStore, enterTool
           name: "Vaciar stock",
           cell: (row) => (
             <CustomTooltip text="Vaciar stock de la tienda">
-              <CustomButton onClick={() => handleResetStore(row.id, row.name)}><RestartAltOutlinedIcon /></CustomButton>
+              <CustomButton onClick={() => handleResetStore(row.id, row.name)}><RemoveAllActionIcon /></CustomButton>
             </CustomTooltip>
           ),
         },

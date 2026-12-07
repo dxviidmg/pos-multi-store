@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Checkbox } from "@mui/material";
-import DeleteIcon from "@mui/icons-material/Delete";
+import { RemoveActionIcon } from "../../ui/Icons/actionIcons";
 import CustomButton from "../../ui/Button/Button";
 import { MOVEMENT_TYPES } from "../../../constants";
 import { formatCurrency } from "../../../utils/currency";
@@ -33,7 +33,7 @@ const removeColumn = (onRemove) => ({
   name: "Quitar",
   selector: (row) => (
     <CustomButton onClick={() => onRemove(row)}>
-      <DeleteIcon />
+      <RemoveActionIcon />
     </CustomButton>
   ),
 });

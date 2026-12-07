@@ -1,8 +1,8 @@
 import React from "react";
 import { Grid, Typography, Box, Alert } from "@mui/material";
-import AddCircleIcon from "@mui/icons-material/AddCircle";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import CreditCardIcon from "@mui/icons-material/CreditCard";
+import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import PageHeader from "../../ui/PageHeader";
 import CustomButton from "../../ui/Button/Button";
 import StatusChip from "../../ui/StatusChip";
@@ -48,11 +48,11 @@ const PlanCard = ({ plan, equivalent, planLoading, isOwner, hasAccess, onSubscri
     <Grid item xs={12} className="card">
       <PageHeader title="Mi plan actual" childrenMd="auto">
         {isSubscription ? (
-          <StatusChip icon={<CheckCircleIcon />} label="Domiciliación activada" tone="success" />
+          <StatusChip icon={<CheckCircleOutlinedIcon />} label="Domiciliación activada" tone="success" />
         ) : isOwner && equivalent ? (
           <CustomButton
             onClick={onSubscribe}
-            startIcon={<AddCircleIcon />}
+            startIcon={<AddCircleOutlinedIcon />}
             color="success"
             sx={{ bgcolor: "success.main", "&:hover": { bgcolor: "success.dark" } }}
           >
@@ -84,7 +84,7 @@ const PlanCard = ({ plan, equivalent, planLoading, isOwner, hasAccess, onSubscri
               {isSubscription && currentCard && (
                 <PlanDetail label="Tarjeta">
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
-                    <CreditCardIcon fontSize="small" color="action" />
+                    <CreditCardOutlinedIcon fontSize="small" color="action" />
                     <Typography variant="body1">
                       {formatCardBrand(currentCard.brand)}{" "}
                       •••• {currentCard.last_four}
@@ -99,7 +99,7 @@ const PlanCard = ({ plan, equivalent, planLoading, isOwner, hasAccess, onSubscri
               <Alert
                 severity="warning"
                 variant="filled"
-                icon={<CreditCardIcon />}
+                icon={<CreditCardOutlinedIcon />}
                 sx={{ mt: 2, alignItems: "center" }}
                 action={
                   isOwner && (

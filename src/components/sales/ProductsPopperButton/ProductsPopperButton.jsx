@@ -1,6 +1,6 @@
 import React, { useState, useRef } from "react";
 import { Popper, Paper, Box } from "@mui/material";
-import VisibilityIcon from "@mui/icons-material/Visibility";
+import { ViewActionIcon } from "../../ui/Icons/actionIcons";
 import CustomButton from "../../ui/Button/Button";
 
 const ProductsPopperButton = ({ row }) => {
@@ -25,7 +25,7 @@ const ProductsPopperButton = ({ row }) => {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        <VisibilityIcon />
+        <ViewActionIcon />
       </CustomButton>
       <Popper
         open={open}

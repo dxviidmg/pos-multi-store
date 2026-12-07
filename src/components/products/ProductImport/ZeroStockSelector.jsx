@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import { Box, Grid, Typography } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import DeselectIcon from "@mui/icons-material/Deselect";
-import SelectAllIcon from "@mui/icons-material/SelectAll";
+import DeselectOutlinedIcon from "@mui/icons-material/DeselectOutlined";
+import SelectAllOutlinedIcon from "@mui/icons-material/SelectAllOutlined";
 import CustomButton from "../../ui/Button/Button";
 import PageHeader from "../../ui/PageHeader";
 import { SCROLL_TARGET_SX } from "../../ui/Import/ImportErrorRows";
@@ -62,10 +62,10 @@ const ZeroStockSelector = ({ rows, selectedIds, onChange, importCount, originalC
       </Grid>
       <Grid container spacing={1} sx={{ mb: 1 }}>
         <Grid item xs={12} sm={3}>
-          <CustomButton fullWidth color="success" startIcon={<SelectAllIcon />} onClick={() => onChange(rows.map((row) => row.id))}>Seleccionar todos</CustomButton>
+          <CustomButton fullWidth color="success" startIcon={<SelectAllOutlinedIcon />} onClick={() => onChange(rows.map((row) => row.id))}>Seleccionar todos</CustomButton>
         </Grid>
         <Grid item xs={12} sm={3}>
-          <CustomButton fullWidth color="error" startIcon={<DeselectIcon />} onClick={() => onChange([])}>Quitar todos</CustomButton>
+          <CustomButton fullWidth color="error" startIcon={<DeselectOutlinedIcon />} onClick={() => onChange([])}>Quitar todos</CustomButton>
         </Grid>
         <Grid item sm={3} sx={{ display: { xs: "none", sm: "block" } }} />
         <Grid item xs={12} sm={3}>

@@ -1,7 +1,7 @@
 import React from "react";
 import { Grid } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SearchIcon from "@mui/icons-material/Search";
+import { SearchActionIcon } from "../../ui/Icons/actionIcons";
 import CustomButton from "../../ui/Button/Button";
 import { formatCurrency } from "../../../utils/currency";
 import PaymentCard from "./PaymentCard";
@@ -25,7 +25,7 @@ const SaleExchangeSection = ({ hidden, saleExchange, onSaleIdChange, onSearch })
 
       <Grid item xs={12} md={3}>
         <CustomButton fullWidth onClick={onSearch}>
-          <SearchIcon /> Buscar
+          <SearchActionIcon /> Buscar
         </CustomButton>
       </Grid>
 

@@ -1,7 +1,7 @@
 import { Box, Divider, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import LogoutIcon from "@mui/icons-material/Logout";
+import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import { logoutColor, sidebarDividerSx } from "./MainLayout.styles";
 import { colors } from "../../../theme/colors";
 import { getSupportWhatsAppUrl } from "../../../api/utils";
@@ -43,7 +43,7 @@ const SidebarFooter = ({ user, expanded, showSupport, onLogout }) => {
         sx={{ ...buttonSx, "&:hover": { backgroundColor: logoutColor(0.12) } }}
       >
         <ListItemIcon sx={{ ...iconSx, color: logoutColor(0.8) }}>
-          <LogoutIcon />
+          <LogoutOutlinedIcon />
         </ListItemIcon>
         <ListItemText
           primary="Cerrar sesión"

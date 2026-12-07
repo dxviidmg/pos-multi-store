@@ -1,14 +1,13 @@
 import React, { useRef, useState } from "react";
 import { Box, Chip, Grid, InputAdornment, IconButton, CircularProgress, LinearProgress, useMediaQuery, useTheme } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SearchIcon from "@mui/icons-material/Search";
 import PushPinIcon from "@mui/icons-material/PushPin";
 import PushPinOutlinedIcon from "@mui/icons-material/PushPinOutlined";
-import EditIcon from "@mui/icons-material/Edit";
-import EditOffIcon from "@mui/icons-material/EditOff";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import CancelIcon from "@mui/icons-material/Cancel";
-import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
+import { EditActionIcon, SearchActionIcon } from "../../ui/Icons/actionIcons";
+import EditOffOutlinedIcon from "@mui/icons-material/EditOffOutlined";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import CancelOutlinedIcon from "@mui/icons-material/CancelOutlined";
+import QrCodeScannerOutlinedIcon from "@mui/icons-material/QrCodeScannerOutlined";
 import CustomButton from "../../ui/Button/Button";
 import CustomTooltip from "../../ui/Tooltip";
 import PageHeader from "../../ui/PageHeader";
@@ -82,7 +81,7 @@ const SearchProduct = ({ searchInputRef }) => {
         disabled={searching}
         sx={{ ...squareButtonSx, bgcolor: "primary.main" }}
       >
-        {searching ? <CircularProgress size={18} color="inherit" /> : <SearchIcon fontSize="small" />}
+        {searching ? <CircularProgress size={18} color="inherit" /> : <SearchActionIcon fontSize="small" />}
       </IconButton>
     </CustomTooltip>
   );
@@ -108,7 +107,7 @@ const SearchProduct = ({ searchInputRef }) => {
           <CustomButton
             fullWidth
             onClick={handlePrinterClick}
-            startIcon={printerConnected ? <CheckCircleIcon fontSize="small" sx={{ color: "success.main" }} /> : <CancelIcon fontSize="small" sx={{ color: "error.main" }} />}
+            startIcon={printerConnected ? <CheckCircleOutlinedIcon fontSize="small" sx={{ color: "success.main" }} /> : <CancelOutlinedIcon fontSize="small" sx={{ color: "error.main" }} />}
             color={printerConnected ? "success" : undefined}
           >
             {!storePrinter ? "Configurar impresora" : printerConnected ? (
@@ -147,7 +146,7 @@ const SearchProduct = ({ searchInputRef }) => {
               startAdornment: isTextMode && !isMobile ? (
                 <InputAdornment position="start">
                   <IconButton size="small" aria-label="Buscar" onClick={search.handleSearchProduct} disabled={searching} sx={{ p: 0.5 }}>
-                    {searching ? <CircularProgress size={18} /> : <SearchIcon fontSize="small" />}
+                    {searching ? <CircularProgress size={18} /> : <SearchActionIcon fontSize="small" />}
                   </IconButton>
                 </InputAdornment>
               ) : null,
@@ -163,7 +162,7 @@ const SearchProduct = ({ searchInputRef }) => {
                   onClick={() => setScannerOpen(true)}
                   sx={{ ...squareButtonSx, bgcolor: "success.main" }}
                 >
-                  <QrCodeScannerIcon fontSize="small" />
+                  <QrCodeScannerOutlinedIcon fontSize="small" />
                 </IconButton>
               </CustomTooltip>
             )}
@@ -177,7 +176,7 @@ const SearchProduct = ({ searchInputRef }) => {
                   "&:hover": { bgcolor: isInputFocused ? "primary.dark" : "warning.dark" },
                 }}
               >
-                {isInputFocused ? <EditIcon fontSize="small" /> : <EditOffIcon fontSize="small" />}
+                {isInputFocused ? <EditActionIcon fontSize="small" /> : <EditOffOutlinedIcon fontSize="small" />}
               </IconButton>
             </CustomTooltip>
             {isTextMode && (

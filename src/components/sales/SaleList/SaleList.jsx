@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import { Grid } from "@mui/material";
-import BlockIcon from "@mui/icons-material/Block";
-import UndoIcon from "@mui/icons-material/Undo";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import ErrorIcon from "@mui/icons-material/Error";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import { CancelActionIcon, RefundActionIcon } from "../../ui/Icons/actionIcons";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import ErrorOutlinedIcon from "@mui/icons-material/ErrorOutlined";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import DataTable from "../../ui/DataTable/DataTable";
 import CustomButton from "../../ui/Button/Button";
 import CustomTooltip from "../../ui/Tooltip";
@@ -91,7 +90,7 @@ const SaleList = () => {
           <Grid item xs={12} md={3}>
             <CustomButton
               onClick={() => setShowAllFields((prev) => !prev)}
-              startIcon={showAllFields ? <VisibilityOffIcon /> : <VisibilityIcon />}
+              startIcon={showAllFields ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
               fullWidth
             >
               {showAllFields ? "Ocultar campos" : "Ver todos los campos"}
@@ -120,8 +119,8 @@ const SaleList = () => {
               name: "Unica",
               selector: (row) =>
                 row.is_repeated
-                  ? <ErrorIcon className="icon-danger" />
-                  : <CheckCircleIcon className="icon-success" />,
+                  ? <ErrorOutlinedIcon className="icon-danger" />
+                  : <CheckCircleOutlinedIcon className="icon-success" />,
               width: 70,
             },
             ...(showAllFields
@@ -151,19 +150,19 @@ const SaleList = () => {
                 <>
                   {row.is_canceled ? (
                     <CustomTooltip text={row.reason_cancel || "Sin motivo"}>
-                      <CustomButton disabled><BlockIcon color="error" /></CustomButton>
+                      <CustomButton disabled><CancelActionIcon color="error" /></CustomButton>
                     </CustomTooltip>
                   ) : (
                     <>
                       {printer && <PrintTicketButton sale={row} />}
                       {row.has_return ? (
                         <CustomTooltip text={row.reason_return || "Sin motivo"}>
-                          <CustomButton disabled><UndoIcon color="info" /></CustomButton>
+                          <CustomButton disabled><RefundActionIcon color="info" /></CustomButton>
                         </CustomTooltip>
                       ) : canCancel(row, user) && (
                         <CustomTooltip text="Devolución">
                           <CustomButton onClick={() => saleModal.open(row)}>
-                            <UndoIcon />
+                            <RefundActionIcon />
                           </CustomButton>
                         </CustomTooltip>
                       )}

@@ -1,6 +1,6 @@
 import React from "react";
 import { Alert, AlertTitle, Box, Snackbar } from "@mui/material";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 
 /**
  * Aviso de que el producto agregado al carrito requiere verificación de stock.
@@ -16,7 +16,7 @@ const StockVerificationSnackbar = ({ open, productCode, onClose }) => (
     <Alert
       severity="success"
       variant="filled"
-      icon={<CheckCircleIcon />}
+      icon={<CheckCircleOutlinedIcon />}
       onClose={onClose}
       sx={{
         width: "100%",

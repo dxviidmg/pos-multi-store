@@ -1,4 +1,4 @@
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import VpnKeyOutlinedIcon from "@mui/icons-material/VpnKeyOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
@@ -46,7 +46,7 @@ const FIELD_ICONS = [
   [/departamento/, CategoryOutlinedIcon],
   [/unidad/, StraightenOutlinedIcon],
   [/buscar|busqueda/, SearchOutlinedIcon],
-  [/nombre|apellido|cliente|vendedor|administrador|usuario/, PersonOutlineIcon],
+  [/nombre|apellido|cliente|vendedor|administrador|usuario/, PersonOutlineOutlinedIcon],
   [/estado|tipo|accion|modo|visualizacion|patron/, TuneOutlinedIcon],
 ];
 

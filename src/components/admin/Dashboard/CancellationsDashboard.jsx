@@ -11,9 +11,9 @@ import { Grid, Box, Typography } from "@mui/material";
 import { MONTH_NAMES, MONTH_NAMES_SHORT, DAY_NAMES } from "../../../utils/date";
 import { getTied } from "../../../utils/chart";
 import { getCancellationsDashboard } from "../../../api/dashboards";
-import StorefrontIcon from "@mui/icons-material/Storefront";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
+import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
+import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
 import ChartTypeSelect from "./ChartTypeSelect";
 import DashboardHeader from "./DashboardHeader";
 
@@ -130,9 +130,9 @@ const CancellationsDashboard = () => {
         <KPICard title="Canceladas/Devueltas" value={kpis.total} subtitle={`${kpis.percentage}% de ${kpis.totalValidSales + kpis.total} ventas`} itemProps={KPI_ITEM_PROPS} featured />
         <KPICard title="Canceladas" value={kpis.totalCanceled} subtitle="Ventas canceladas" itemProps={KPI_ITEM_PROPS} />
         <KPICard title="Devoluciones" value={kpis.totalReturned} subtitle="Ventas con devolución" itemProps={KPI_ITEM_PROPS} />
-        {hasMultipleStores && <HighlightCard icon={StorefrontIcon} title="Más cancelaciones" value={kpis.worstStore} />}
-        <HighlightCard icon={CalendarMonthIcon} title="Día con más" value={kpis.worstWeekday} />
-        <HighlightCard icon={AccessTimeIcon} title="Hora con más" value={kpis.worstHour} />
+        {hasMultipleStores && <HighlightCard icon={StorefrontOutlinedIcon} title="Más cancelaciones" value={kpis.worstStore} />}
+        <HighlightCard icon={CalendarMonthOutlinedIcon} title="Día con más" value={kpis.worstWeekday} />
+        <HighlightCard icon={AccessTimeOutlinedIcon} title="Hora con más" value={kpis.worstHour} />
       </Grid>
 
       <Box className="card">

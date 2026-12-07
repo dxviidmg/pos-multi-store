@@ -6,7 +6,7 @@ import { useDiscounts } from "../../../hooks/useDiscounts";
 import { useCreateClient, useUpdateClient } from "../../../hooks/useClientMutations";
 import { Grid, FormControl, InputLabel, MenuItem } from "@mui/material";
 import { TextField, Select } from "../../ui/Field/Field";
-import SaveIcon from "@mui/icons-material/Save";
+import { AddActionIcon, SaveActionIcon } from "../../ui/Icons/actionIcons";
 
 const INITIAL_FORM_DATA = {
   first_name: "",
@@ -106,7 +106,7 @@ const ClientModal = ({ isOpen, client, onClose, onUpdate }) => {
                 fullWidth
                 onClick={handleSaveClient}
                 disabled={isFormIncomplete || isLoading}
-                startIcon={<SaveIcon />}
+                startIcon={values.id ? <SaveActionIcon /> : <AddActionIcon />}
               >
                 {isLoading ? "Guardando..." : values.id ? "Actualizar" : "Crear"} cliente
               </CustomButton>

@@ -10,12 +10,12 @@ import {
   Box,
 } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import MenuIcon from "@mui/icons-material/Menu";
-import Brightness4Icon from "@mui/icons-material/Brightness4";
-import Brightness7Icon from "@mui/icons-material/Brightness7";
-import PersonSearchIcon from "@mui/icons-material/PersonSearch";
-import LogoutIcon from "@mui/icons-material/Logout";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import MenuOutlinedIcon from "@mui/icons-material/MenuOutlined";
+import Brightness4OutlinedIcon from "@mui/icons-material/Brightness4Outlined";
+import Brightness7OutlinedIcon from "@mui/icons-material/Brightness7Outlined";
+import PersonSearchOutlinedIcon from "@mui/icons-material/PersonSearchOutlined";
+import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
+import { BackActionIcon } from "../../ui/Icons/actionIcons";
 import { useNavigate } from "react-router-dom";
 import { colors } from "../../../theme/colors";
 import PageHelp from "../../ui/PageHelp/PageHelp";
@@ -40,7 +40,7 @@ const AppHeader = ({ user, open, themeMode, onToggleDrawer, onToggleTheme, onBac
       <Toolbar sx={{ minHeight: "60px !important", gap: { xs: 0.5, sm: 1 } }}>
         <CustomTooltip text="Menú" position="bottom">
           <IconButton color="inherit" edge="start" onClick={onToggleDrawer} sx={{ mr: 2 }} aria-label="Menú">
-            <MenuIcon />
+            <MenuOutlinedIcon />
           </IconButton>
         </CustomTooltip>
         <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 700, letterSpacing: "-0.01em", fontSize: { xs: "0.95rem", sm: "1.25rem" }, display: { xs: open ? "none" : "block", sm: "block" } }}>
@@ -52,7 +52,7 @@ const AppHeader = ({ user, open, themeMode, onToggleDrawer, onToggleTheme, onBac
           <Box sx={{ display: { xs: open ? "none" : "inline-flex", sm: "inline-flex" } }}>
             <CustomTooltip text="Regresar" position="bottom">
               <IconButton color="inherit" onClick={onBack} aria-label="Regresar">
-                <ArrowBackIcon />
+                <BackActionIcon />
               </IconButton>
             </CustomTooltip>
           </Box>
@@ -81,7 +81,7 @@ const AppHeader = ({ user, open, themeMode, onToggleDrawer, onToggleTheme, onBac
         <Box sx={{ mr: 1, display: { xs: "none", sm: "inline-flex" } }}>
           <CustomTooltip text="Cambiar tema" position="bottom">
             <IconButton color="inherit" onClick={onToggleTheme} aria-label="Cambiar tema">
-              {themeMode === "dark" ? <Brightness7Icon /> : <Brightness4Icon />}
+              {themeMode === "dark" ? <Brightness7OutlinedIcon /> : <Brightness4OutlinedIcon />}
             </IconButton>
           </CustomTooltip>
         </Box>
@@ -106,11 +106,11 @@ const AppHeader = ({ user, open, themeMode, onToggleDrawer, onToggleTheme, onBac
           PaperProps={{ sx: userMenuPaperSx }}
         >
           <MenuItem onClick={() => { closeUserMenu(); navigate("/perfil"); }}>
-            <ListItemIcon><PersonSearchIcon fontSize="small" /></ListItemIcon>
+            <ListItemIcon><PersonSearchOutlinedIcon fontSize="small" /></ListItemIcon>
             Perfil
           </MenuItem>
           <MenuItem onClick={() => { closeUserMenu(); onLogout(); }}>
-            <ListItemIcon><LogoutIcon fontSize="small" /></ListItemIcon>
+            <ListItemIcon><LogoutOutlinedIcon fontSize="small" /></ListItemIcon>
             Cerrar sesión
           </MenuItem>
         </Menu>

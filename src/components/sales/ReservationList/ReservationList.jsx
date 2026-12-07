@@ -1,10 +1,8 @@
 import React, { useState } from "react";
 import { Grid } from "@mui/material";
-import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
-import BlockIcon from "@mui/icons-material/Block";
-import UndoIcon from "@mui/icons-material/Undo";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import { CancelActionIcon, PayActionIcon, RefundActionIcon } from "../../ui/Icons/actionIcons";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import DataTable from "../../ui/DataTable/DataTable";
 import CustomButton from "../../ui/Button/Button";
 import CustomTooltip from "../../ui/Tooltip";
@@ -68,7 +66,7 @@ const ReservationList = () => {
           <Grid item xs={12} md={3}>
             <CustomButton
               onClick={() => setShowAllFields((prev) => !prev)}
-              startIcon={showAllFields ? <VisibilityOffIcon /> : <VisibilityIcon />}
+              startIcon={showAllFields ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
               fullWidth
             >
               {showAllFields ? "Ocultar campos" : "Ver todos los campos"}
@@ -125,25 +123,25 @@ const ReservationList = () => {
                 <>
                   {row.is_canceled ? (
                     <CustomTooltip text={row.reason_cancel || "Sin motivo"}>
-                      <CustomButton disabled><BlockIcon color="error" /></CustomButton>
+                      <CustomButton disabled><CancelActionIcon color="error" /></CustomButton>
                     </CustomTooltip>
                   ) : (
                     <>
                       {printer && <PrintTicketButton sale={row} />}
                       {row.has_return ? (
                         <CustomTooltip text={row.reason_return || "Sin motivo"}>
-                          <CustomButton disabled><UndoIcon color="info" /></CustomButton>
+                          <CustomButton disabled><RefundActionIcon color="info" /></CustomButton>
                         </CustomTooltip>
                       ) : (
                         <>
                           <CustomTooltip text="Cobrar abono">
                             <CustomButton onClick={() => paymentEditModal.open(row)}>
-                              <AttachMoneyIcon />
+                              <PayActionIcon />
                             </CustomButton>
                           </CustomTooltip>
                           <CustomTooltip text="Cancelar apartado">
                             <CustomButton onClick={() => saleModal.open(row)}>
-                              <BlockIcon />
+                              <CancelActionIcon />
                             </CustomButton>
                           </CustomTooltip>
                         </>

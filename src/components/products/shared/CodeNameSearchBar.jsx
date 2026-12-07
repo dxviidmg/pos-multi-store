@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import { Grid, MenuItem } from "@mui/material";
 import { TextField, Select } from "../../ui/Field/Field";
 import { alpha } from "@mui/material/styles";
-import SearchIcon from "@mui/icons-material/Search";
+import { SearchActionIcon } from "../../ui/Icons/actionIcons";
 import CustomButton from "../../ui/Button/Button";
 import { QUERY_TYPES } from "../../../constants";
 
@@ -46,7 +46,7 @@ const CodeNameSearchBar = ({ searchField, onSearchFieldChange, value, onChange, 
       />
     </Grid>
     <Grid item xs={12} md={3}>
-      <CustomButton fullWidth onClick={onSearch} startIcon={<SearchIcon />} disabled={disabled}>
+      <CustomButton fullWidth onClick={onSearch} startIcon={<SearchActionIcon />} disabled={disabled}>
         Buscar
       </CustomButton>
     </Grid>
