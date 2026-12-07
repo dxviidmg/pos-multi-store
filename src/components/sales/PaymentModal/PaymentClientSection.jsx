@@ -2,8 +2,8 @@ import React from "react";
 import { useDispatch } from "react-redux";
 import { Box, Grid } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import PersonAddAltIcon from "@mui/icons-material/PersonAddAlt";
-import PersonRemoveIcon from "@mui/icons-material/PersonRemove";
+import PersonAddAltOutlinedIcon from "@mui/icons-material/PersonAddAltOutlined";
+import PersonRemoveOutlinedIcon from "@mui/icons-material/PersonRemoveOutlined";
 import CustomButton from "../../ui/Button/Button";
 import SearchClient from "../../clients/SearchClient/SearchClient";
 import ClientModal from "../../clients/ClientModal/ClientModal";
@@ -34,7 +34,7 @@ const PaymentClientSection = ({ hidden, client }) => {
               </Box>
               <CustomButton
                 onClick={() => clientModal.open()}
-                startIcon={<PersonAddAltIcon />}
+                startIcon={<PersonAddAltOutlinedIcon />}
                 sx={{ whiteSpace: "nowrap", flexShrink: 0 }}
               >
                 Crear cliente
@@ -65,7 +65,7 @@ const PaymentClientSection = ({ hidden, client }) => {
             <CustomButton
               fullWidth
               onClick={() => dispatch(removeClientFromCart())}
-              startIcon={<PersonRemoveIcon />}
+              startIcon={<PersonRemoveOutlinedIcon />}
               color="inherit"
               sx={{ opacity: 0.8, "&:hover": { opacity: 1 } }}
             >

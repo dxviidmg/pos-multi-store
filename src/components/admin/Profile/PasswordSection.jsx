@@ -2,7 +2,10 @@ import React, { useState } from "react";
 import { Grid, IconButton, InputAdornment } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
 import CustomButton from "../../ui/Button/Button";
-import { CheckCircle, Lock, Visibility, VisibilityOff } from "@mui/icons-material";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import CustomTooltip from "../../ui/Tooltip";
 import ProfileCard from "./ProfileCard";
 import { getConfirmFieldProps, getConfirmState } from "../../ui/UserModals/passwordConfirm";
@@ -68,13 +71,13 @@ const PasswordSection = ({ userId }) => {
   return (
     <Grid item xs={12} md={6}>
       <ProfileCard
-        icon={Lock}
+        icon={LockOutlinedIcon}
         title="Cambiar contraseña"
         description="Mínimo 6 caracteres"
         delay={120}
         action={
           <CustomButton
-            startIcon={<Lock />}
+            startIcon={<LockOutlinedIcon />}
             onClick={handleSave}
             disabled={saving || isIncomplete || confirmState === "mismatch"}
             fullWidth
@@ -100,7 +103,7 @@ const PasswordSection = ({ userId }) => {
               endAdornment: (
                 <InputAdornment position="end">
                   {isConfirm && confirmState === "match" && (
-                    <CheckCircle color="success" fontSize="small" aria-hidden="true" sx={{ mr: 0.5 }} />
+                    <CheckCircleOutlinedIcon color="success" fontSize="small" aria-hidden="true" sx={{ mr: 0.5 }} />
                   )}
                   <CustomTooltip text={visible[name] ? "Ocultar contraseña" : "Mostrar contraseña"} position="top">
                     <IconButton
@@ -109,7 +112,7 @@ const PasswordSection = ({ userId }) => {
                       size="small"
                       aria-label={visible[name] ? "Ocultar contraseña" : "Mostrar contraseña"}
                     >
-                      {visible[name] ? <VisibilityOff /> : <Visibility />}
+                      {visible[name] ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
                     </IconButton>
                   </CustomTooltip>
                 </InputAdornment>

@@ -12,9 +12,9 @@ import { exportToExcel } from "../../../utils/excel";
 import { formatLongDate } from "../../../utils/date";
 import { getPendingTransfersDashboard } from "../../../api/dashboards";
 import { CHART_LEGEND_TOP, CHART_TICK_STYLE } from "./chartStyles";
-import WarningIcon from "@mui/icons-material/Warning";
-import InventoryIcon from "@mui/icons-material/Inventory";
-import DownloadIcon from "@mui/icons-material/Download";
+import WarningOutlinedIcon from "@mui/icons-material/WarningOutlined";
+import InventoryOutlinedIcon from "@mui/icons-material/InventoryOutlined";
+import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
 import DashboardHeader from "./DashboardHeader";
 
 const TITLE = "Traspasos pendientes";
@@ -113,8 +113,8 @@ const PendingTransfersDashboard = () => {
       <DashboardHeader title={TITLE} subtitle={DESCRIPTION} sx={{ mb: 3 }} />
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
-        <StatCard icon={WarningIcon} iconColor="warning.main" label="Traspasos pendientes" value={kpis.total} itemProps={STAT_ITEM_PROPS} featured />
-        <StatCard icon={InventoryIcon} iconColor="primary.main" label="Promedio por tienda" value={kpis.avgPerStore} itemProps={STAT_ITEM_PROPS} />
+        <StatCard icon={WarningOutlinedIcon} iconColor="warning.main" label="Traspasos pendientes" value={kpis.total} itemProps={STAT_ITEM_PROPS} featured />
+        <StatCard icon={InventoryOutlinedIcon} iconColor="primary.main" label="Promedio por tienda" value={kpis.avgPerStore} itemProps={STAT_ITEM_PROPS} />
       </Grid>
 
       <Grid container spacing={3} sx={{ mb: 1 }}>
@@ -145,7 +145,7 @@ const PendingTransfersDashboard = () => {
       <Box className="card" sx={{ mb: 0, mt: 3 }}>
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
           <Typography variant="h6" sx={{ fontWeight: 600 }}>Traspasos pendientes</Typography>
-          <CustomButton onClick={handleDownload} disabled={!transfers?.length} startIcon={<DownloadIcon />}>
+          <CustomButton onClick={handleDownload} disabled={!transfers?.length} startIcon={<DownloadOutlinedIcon />}>
             Descargar
           </CustomButton>
         </Box>

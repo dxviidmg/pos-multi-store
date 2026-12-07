@@ -10,10 +10,10 @@ import { Grid, Box, Typography } from "@mui/material";
 import { exportToExcel } from "../../../utils/excel";
 import { formatNumber } from "../../../utils/currency";
 import { getStockVerificationDashboard } from "../../../api/dashboards";
-import WarningIcon from "@mui/icons-material/Warning";
-import StorefrontIcon from "@mui/icons-material/Storefront";
-import InventoryIcon from "@mui/icons-material/Inventory";
-import DownloadIcon from "@mui/icons-material/Download";
+import WarningOutlinedIcon from "@mui/icons-material/WarningOutlined";
+import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
+import InventoryOutlinedIcon from "@mui/icons-material/InventoryOutlined";
+import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
 import DashboardHeader from "./DashboardHeader";
 
 const TITLE = "Verificación de stock";
@@ -86,10 +86,10 @@ const StockVerificationDashboard = () => {
       <DashboardHeader title={TITLE} subtitle={DESCRIPTION} sx={{ mb: 3 }} />
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
-        <StatCard icon={WarningIcon} iconColor="warning.main" label="Productos a verificar" value={kpis.total} featured />
-        <StatCard icon={InventoryIcon} iconColor="info.main" label="Total de productos" value={formatNumber(kpis.totalStoreProducts)} />
-        <StatCard icon={StorefrontIcon} iconColor="primary.main" label="Cobertura" value={`${kpis.coverage}%`} />
-        <StatCard icon={InventoryIcon} iconColor="success.main" label="Promedio por tienda" value={kpis.avgPerStore} />
+        <StatCard icon={WarningOutlinedIcon} iconColor="warning.main" label="Productos a verificar" value={kpis.total} featured />
+        <StatCard icon={InventoryOutlinedIcon} iconColor="info.main" label="Total de productos" value={formatNumber(kpis.totalStoreProducts)} />
+        <StatCard icon={StorefrontOutlinedIcon} iconColor="primary.main" label="Cobertura" value={`${kpis.coverage}%`} />
+        <StatCard icon={InventoryOutlinedIcon} iconColor="success.main" label="Promedio por tienda" value={kpis.avgPerStore} />
       </Grid>
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
@@ -103,7 +103,7 @@ const StockVerificationDashboard = () => {
       <Box className="card" sx={{ mb: 0 }}>
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
           <Typography variant="h6" sx={{ fontWeight: 600 }}>Productos a verificar</Typography>
-          <CustomButton onClick={handleDownload} disabled={!products?.length} startIcon={<DownloadIcon />}>
+          <CustomButton onClick={handleDownload} disabled={!products?.length} startIcon={<DownloadOutlinedIcon />}>
             Descargar
           </CustomButton>
         </Box>

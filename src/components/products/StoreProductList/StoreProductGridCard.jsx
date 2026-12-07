@@ -1,7 +1,7 @@
 import React, { memo } from "react";
-import TuneIcon from "@mui/icons-material/Tune";
-import HistoryIcon from "@mui/icons-material/History";
-import SendIcon from "@mui/icons-material/Send";
+import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
+import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
+import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
 import LabelValue from "../../ui/LabelValue/LabelValue";
 import GridCardBase, { GridCardAction } from "../shared/GridCardBase";
 import { useUser } from "../../../context/UserContext";
@@ -33,13 +33,13 @@ const StoreProductGridCard = ({ storeProduct, onAdjustStock, onLogs, onRequest }
       actions={
         <>
           {owner && (
-            <GridCardAction text="Ajustar cantidad" onClick={() => onAdjustStock?.(storeProduct)} Icon={TuneIcon} />
+            <GridCardAction text="Ajustar cantidad" onClick={() => onAdjustStock?.(storeProduct)} Icon={TuneOutlinedIcon} />
           )}
           {!seller && (
-            <GridCardAction text="Movimientos" onClick={() => onLogs?.(storeProduct)} Icon={HistoryIcon} />
+            <GridCardAction text="Movimientos" onClick={() => onLogs?.(storeProduct)} Icon={HistoryOutlinedIcon} />
           )}
           {!owner && (
-            <GridCardAction text="Solicitar ajuste" onClick={() => onRequest?.(storeProduct)} Icon={SendIcon} />
+            <GridCardAction text="Solicitar ajuste" onClick={() => onRequest?.(storeProduct)} Icon={SendOutlinedIcon} />
           )}
         </>
       }

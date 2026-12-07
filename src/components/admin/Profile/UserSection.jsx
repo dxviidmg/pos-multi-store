@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { Grid } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
 import CustomButton from "../../ui/Button/Button";
-import { Person, Save } from "@mui/icons-material";
+import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
+import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
 import ProfileCard from "./ProfileCard";
 import { updateUser } from "../../../api/users";
 import { showRequestError, showSuccess } from "../../../utils/alerts";
@@ -43,12 +44,12 @@ const UserSection = ({ userId, initialUser }) => {
   return (
     <Grid item xs={12} md={6}>
       <ProfileCard
-        icon={Person}
+        icon={PersonOutlinedIcon}
         title="Información del usuario"
         description="Tus datos de contacto"
         delay={60}
         action={
-          <CustomButton startIcon={<Save />} onClick={handleSave} disabled={saving} fullWidth>
+          <CustomButton startIcon={<SaveOutlinedIcon />} onClick={handleSave} disabled={saving} fullWidth>
             Guardar cambios
           </CustomButton>
         }

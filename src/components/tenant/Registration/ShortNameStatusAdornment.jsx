@@ -1,8 +1,8 @@
 import React from "react";
 import { Box, Typography, InputAdornment, CircularProgress } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import CancelIcon from "@mui/icons-material/Cancel";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import CancelOutlinedIcon from "@mui/icons-material/CancelOutlined";
 
 /** Texto, color e ícono de cada estado de la verificación de la clave del negocio. */
 const STATUS_TONE = {
@@ -17,14 +17,14 @@ const STATUS_TONE = {
     color: "success.main",
     fontWeight: 600,
     background: (theme) => alpha(theme.palette.success.main, 0.1),
-    icon: <CheckCircleIcon sx={{ color: "success.main", fontSize: 16 }} />,
+    icon: <CheckCircleOutlinedIcon sx={{ color: "success.main", fontSize: 16 }} />,
   },
   taken: {
     label: "En uso",
     color: "error.main",
     fontWeight: 600,
     background: (theme) => alpha(theme.palette.error.main, 0.08),
-    icon: <CancelIcon sx={{ color: "error.main", fontSize: 16 }} />,
+    icon: <CancelOutlinedIcon sx={{ color: "error.main", fontSize: 16 }} />,
   },
 };
 

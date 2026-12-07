@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import DeleteSweepIcon from "@mui/icons-material/DeleteSweep";
+import DeleteSweepOutlinedIcon from "@mui/icons-material/DeleteSweepOutlined";
 import CustomButton from "../../ui/Button/Button";
 import ImportErrorRows from "../../ui/Import/ImportErrorRows";
 import { showConfirm } from "../../../utils/alerts";
@@ -60,7 +60,7 @@ const EditableErrorRows = ({ rows, tableRef, fields, disabled, onSave, onRemove 
       paginated
       keepPage
       description={DESCRIPTION}
-      actions={<CustomButton fullWidth color="error" startIcon={<DeleteSweepIcon />} onClick={handleRemoveAll} disabled={disabled}>Quitar todas</CustomButton>}
+      actions={<CustomButton fullWidth color="error" startIcon={<DeleteSweepOutlinedIcon />} onClick={handleRemoveAll} disabled={disabled}>Quitar todas</CustomButton>}
     />
   );
 };

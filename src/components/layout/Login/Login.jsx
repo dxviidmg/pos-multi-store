@@ -8,8 +8,8 @@ import { colors } from "../../../theme/colors";
 import { isOwner } from "../../../constants/routeAccess";
 import { alpha } from "@mui/material/styles";
 import { Box, Paper, Typography, IconButton, InputAdornment } from "@mui/material";
-import Visibility from "@mui/icons-material/Visibility";
-import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import LoginForm from "./LoginForm";
 import { mapLoginError } from "./loginErrors";
 
@@ -66,7 +66,7 @@ function Login() {
         <IconButton size="small" onClick={toggleShowPassword} edge="end"
           aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
         >
-          {showPassword ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
+          {showPassword ? <VisibilityOffOutlinedIcon fontSize="small" /> : <VisibilityOutlinedIcon fontSize="small" />}
         </IconButton>
       </CustomTooltip>
     </InputAdornment>

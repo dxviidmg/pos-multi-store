@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import ArrowForwardOutlinedIcon from "@mui/icons-material/ArrowForwardOutlined";
 import CustomButton from "../../ui/Button/Button";
 import ShortNameStatusAdornment from "./ShortNameStatusAdornment";
 import { inputSx, primaryButtonSx, getShortNameInputSx } from "./Registration.styles";
@@ -92,7 +92,7 @@ const BusinessStep = ({ formData, setField, shortNameStatus, isValid, onNext }) 
       onClick={onNext}
       disabled={!isValid}
       fullWidth
-      endIcon={<ArrowForwardIcon sx={{ fontSize: "18px !important" }} />}
+      endIcon={<ArrowForwardOutlinedIcon sx={{ fontSize: "18px !important" }} />}
       sx={{ mt: 0.5, ...primaryButtonSx }}
     >
       Continuar

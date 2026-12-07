@@ -5,7 +5,7 @@ import { showSuccess, showRequestError } from "../../../utils/alerts";
 import { createCashFlow, updateCashFlow, getCashFlowChoices } from "../../../api/cashflow";
 import { Box, Grid, MenuItem, FormControl, InputLabel, InputAdornment, Typography } from "@mui/material";
 import { TextField, Select } from "../../ui/Field/Field";
-import SaveIcon from "@mui/icons-material/Save";
+import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
 import SwapVertIcon from "@mui/icons-material/SwapVertOutlined";
 import NotesIcon from "@mui/icons-material/NotesOutlined";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoneyOutlined";
@@ -160,7 +160,7 @@ const CashFlowModal = ({ isOpen, cashFlow, onClose, onUpdate }) => {
                 fullWidth
                 onClick={handleSubmit}
                 disabled={isFormIncomplete || loading}
-                startIcon={<SaveIcon />}
+                startIcon={<SaveOutlinedIcon />}
                 sx={{ height: "40px" }}
               >
                 {loading ? "Guardando..." : formData.id ? "Actualizar" : "Crear"}

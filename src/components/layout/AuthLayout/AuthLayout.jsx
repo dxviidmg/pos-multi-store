@@ -4,7 +4,7 @@ import { alpha } from "@mui/material/styles";
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
-import CheckIcon from "@mui/icons-material/Check";
+import CheckOutlinedIcon from "@mui/icons-material/CheckOutlined";
 import LogoWhite from "../../../assets/images/logo-white.svg";
 import { colors } from "../../../theme/colors";
 
@@ -55,7 +55,7 @@ const Stepper = ({ activeStep, stepLabels }) => (
             border: "2px solid",
             borderColor: current ? colors.accent : done ? alpha(colors.white, 0.9) : alpha(colors.white, 0.35),
           }}>
-            {done ? <CheckIcon sx={{ fontSize: 18 }} /> : i + 1}
+            {done ? <CheckOutlinedIcon sx={{ fontSize: 18 }} /> : i + 1}
           </Box>
           <Typography sx={{
             fontSize: "1rem", fontWeight: current ? 700 : 500,
@@ -89,7 +89,7 @@ const HorizontalStepper = ({ activeStep, stepLabels }) => (
               border: "2px solid",
               borderColor: current ? colors.accent : done ? alpha(colors.white, 0.9) : alpha(colors.white, 0.35),
             }}>
-              {done ? <CheckIcon sx={{ fontSize: 18 }} /> : i + 1}
+              {done ? <CheckOutlinedIcon sx={{ fontSize: 18 }} /> : i + 1}
             </Box>
             <Typography sx={{
               fontSize: "0.8125rem", fontWeight: current ? 700 : 500, whiteSpace: "nowrap",

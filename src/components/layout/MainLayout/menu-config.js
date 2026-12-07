@@ -3,26 +3,26 @@
  * No contiene lógica; solo estructura y mapeos.
  */
 
-import DashboardIcon from "@mui/icons-material/Dashboard";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
-import PersonSearchIcon from "@mui/icons-material/PersonSearch";
-import LocalShippingIcon from "@mui/icons-material/LocalShipping";
-import InventoryIcon from "@mui/icons-material/Inventory";
-import ReceiptIcon from "@mui/icons-material/Receipt";
-import StoreIcon from "@mui/icons-material/Store";
-import EngineeringIcon from "@mui/icons-material/Engineering";
-import SwapHorizIcon from "@mui/icons-material/SwapHoriz";
-import PointOfSaleIcon from "@mui/icons-material/PointOfSale";
-import SyncIcon from "@mui/icons-material/Sync";
-import MiscellaneousServicesIcon from "@mui/icons-material/MiscellaneousServices";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import PolicyIcon from "@mui/icons-material/Policy";
-import BarChartIcon from "@mui/icons-material/BarChart";
-import HistoryIcon from "@mui/icons-material/History";
-import Inventory2Icon from "@mui/icons-material/Inventory2";
-import CategoryIcon from "@mui/icons-material/Category";
-import UploadFileIcon from "@mui/icons-material/UploadFile";
-import TuneIcon from "@mui/icons-material/Tune";
+import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import PersonSearchOutlinedIcon from "@mui/icons-material/PersonSearchOutlined";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import InventoryOutlinedIcon from "@mui/icons-material/InventoryOutlined";
+import ReceiptOutlinedIcon from "@mui/icons-material/ReceiptOutlined";
+import StoreOutlinedIcon from "@mui/icons-material/StoreOutlined";
+import EngineeringOutlinedIcon from "@mui/icons-material/EngineeringOutlined";
+import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
+import PointOfSaleOutlinedIcon from "@mui/icons-material/PointOfSaleOutlined";
+import SyncOutlinedIcon from "@mui/icons-material/SyncOutlined";
+import MiscellaneousServicesOutlinedIcon from "@mui/icons-material/MiscellaneousServicesOutlined";
+import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
+import PolicyOutlinedIcon from "@mui/icons-material/PolicyOutlined";
+import BarChartOutlinedIcon from "@mui/icons-material/BarChartOutlined";
+import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
+import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
+import UploadFileOutlinedIcon from "@mui/icons-material/UploadFileOutlined";
+import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import { STORE_TYPES } from "../../../constants";
 import {
   SALES_DASHBOARD_PATH,
@@ -47,29 +47,29 @@ export const STORE_SELECTOR_LABEL = "Tienda";
  * Mapeo de etiquetas de menú a iconos MUI.
  */
 export const ICONS = {
-  Vender: ShoppingCartIcon,
-  "Ventas y apartados": ReceiptIcon,
-  Clientes: PersonSearchIcon,
-  Tableros: BarChartIcon,
-  [STORE_SELECTOR_LABEL]: LocalShippingIcon,
-  Distribuciones: LocalShippingIcon,
-  Traspasos: SwapHorizIcon,
-  Movimientos: SwapHorizIcon,
-  Caja: PointOfSaleIcon,
-  Productos: InventoryIcon,
-  Tiendas: StoreIcon,
-  Vendedores: EngineeringIcon,
-  Servicios: MiscellaneousServicesIcon,
-  Sincronizar: SyncIcon,
-  Distribuir: LocalShippingIcon,
-  "Auditoría": PolicyIcon,
-  Facturación: ReceiptIcon,
-  Regresar: ArrowBackIcon,
-  Inventario: Inventory2Icon,
-  "Marcas y departamentos": CategoryIcon,
-  Importar: UploadFileIcon,
-  "Ajustes de inventario": TuneIcon,
-  Historial: HistoryIcon,
+  Vender: ShoppingCartOutlinedIcon,
+  "Ventas y apartados": ReceiptOutlinedIcon,
+  Clientes: PersonSearchOutlinedIcon,
+  Tableros: BarChartOutlinedIcon,
+  [STORE_SELECTOR_LABEL]: LocalShippingOutlinedIcon,
+  Distribuciones: LocalShippingOutlinedIcon,
+  Traspasos: SwapHorizOutlinedIcon,
+  Movimientos: SwapHorizOutlinedIcon,
+  Caja: PointOfSaleOutlinedIcon,
+  Productos: InventoryOutlinedIcon,
+  Tiendas: StoreOutlinedIcon,
+  Vendedores: EngineeringOutlinedIcon,
+  Servicios: MiscellaneousServicesOutlinedIcon,
+  Sincronizar: SyncOutlinedIcon,
+  Distribuir: LocalShippingOutlinedIcon,
+  "Auditoría": PolicyOutlinedIcon,
+  Facturación: ReceiptOutlinedIcon,
+  Regresar: ArrowBackOutlinedIcon,
+  Inventario: Inventory2OutlinedIcon,
+  "Marcas y departamentos": CategoryOutlinedIcon,
+  Importar: UploadFileOutlinedIcon,
+  "Ajustes de inventario": TuneOutlinedIcon,
+  Historial: HistoryOutlinedIcon,
 };
 
 /**
@@ -78,7 +78,7 @@ export const ICONS = {
  * @returns {JSX.Element} Componente de ícono MUI
  */
 export const getMenuIcon = (label) => {
-  const Icon = ICONS[label] || DashboardIcon;
+  const Icon = ICONS[label] || DashboardOutlinedIcon;
   return <Icon />;
 };
 

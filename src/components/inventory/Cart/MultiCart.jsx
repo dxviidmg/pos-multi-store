@@ -3,9 +3,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { selectActiveCartId, selectCarts, selectMovementType } from "../../../redux/cart/selectors";
 import { Tabs, Tab, IconButton, Box } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import AddIcon from "@mui/icons-material/Add";
+import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
 import { MOVEMENT_TYPES } from "../../../constants";
-import CloseIcon from "@mui/icons-material/Close";
+import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import CustomTooltip from "../../ui/Tooltip";
 import Cart from "./Cart";
 import { createNewCart, switchCart, closeCart } from "../../../redux/cart/cartActions";
@@ -98,7 +98,7 @@ const MultiCart = ({ searchInputRef, cartViewMode, setCartViewMode }) => {
                       onClick={(e) => handleCloseCart(cart.id, e)}
                       sx={{ ml: 0.5, p: 0.5, color: "inherit" }}
                     >
-                      <CloseIcon fontSize="small" />
+                      <CloseOutlinedIcon fontSize="small" />
                     </IconButton>
                   </CustomTooltip>
                 )}
@@ -108,7 +108,7 @@ const MultiCart = ({ searchInputRef, cartViewMode, setCartViewMode }) => {
         ))}
         <Tab
           value="add"
-          icon={<AddIcon />}
+          icon={<AddOutlinedIcon />}
                     disabled={movementType !== MOVEMENT_TYPES.SALE}
         />
       </Tabs>

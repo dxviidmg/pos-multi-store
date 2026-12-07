@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import { Box, Checkbox, FormControlLabel, Grid, IconButton, Typography } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import DeleteIcon from "@mui/icons-material/Delete";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import CustomTooltip from "../../ui/Tooltip";
 import LabelValue from "../../ui/LabelValue/LabelValue";
 import { formatCurrency } from "../../../utils/currency";
@@ -69,7 +69,7 @@ const CartItemCard = ({
         aria-label="Quitar"
         sx={isCard ? { color: "error.main", flexShrink: 0, width: 32, height: 32 } : MOBILE_REMOVE_SX}
       >
-        <DeleteIcon {...(isCard ? { sx: { fontSize: "1rem" } } : { fontSize: "small" })} />
+        <DeleteOutlinedIcon {...(isCard ? { sx: { fontSize: "1rem" } } : { fontSize: "small" })} />
       </IconButton>
     </CustomTooltip>
   );

@@ -1,9 +1,9 @@
 import React from "react";
 import { Grid } from "@mui/material";
-import DownloadIcon from "@mui/icons-material/Download";
-import DeleteIcon from "@mui/icons-material/Delete";
-import TextFormatIcon from "@mui/icons-material/TextFormat";
-import PriceChangeIcon from "@mui/icons-material/PriceChange";
+import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import TextFormatOutlinedIcon from "@mui/icons-material/TextFormatOutlined";
+import PriceChangeOutlinedIcon from "@mui/icons-material/PriceChangeOutlined";
 import CustomButton from "../../ui/Button/Button";
 import CustomTooltip from "../../ui/Tooltip";
 import ViewModeToggle from "../../ui/ViewModeToggle/ViewModeToggle";
@@ -63,19 +63,19 @@ const ProductListToolbar = ({
       )}
 
       <Grid item xs={12} md={3}>
-        <CustomButton fullWidth onClick={onDownload} disabled={!canDownload} startIcon={<DownloadIcon />}>
+        <CustomButton fullWidth onClick={onDownload} disabled={!canDownload} startIcon={<DownloadOutlinedIcon />}>
           Descargar
         </CustomButton>
       </Grid>
       <Grid item xs={12} md={3}>
-        <CustomButton fullWidth onClick={onDelete} disabled={selectedCount === 0 || !owner} startIcon={<DeleteIcon />}>
+        <CustomButton fullWidth onClick={onDelete} disabled={selectedCount === 0 || !owner} startIcon={<DeleteOutlinedIcon />}>
           Eliminar
         </CustomButton>
       </Grid>
       {owner && (
         <Grid item xs={12} md={3}>
           <CustomTooltip text="Formatea a mayúsculas y reemplaza la comilla simple (') por guión medio (-)" fullWidth>
-            <CustomButton fullWidth onClick={onFormatCodes} startIcon={<TextFormatIcon />}>
+            <CustomButton fullWidth onClick={onFormatCodes} startIcon={<TextFormatOutlinedIcon />}>
               Formatear códigos
             </CustomButton>
           </CustomTooltip>
@@ -86,7 +86,7 @@ const ProductListToolbar = ({
           fullWidth
           onClick={onUpdatePrices}
           disabled={selectedCount < 2 || !owner}
-          startIcon={<PriceChangeIcon />}
+          startIcon={<PriceChangeOutlinedIcon />}
         >
           Actualizar precios
         </CustomButton>

@@ -13,7 +13,7 @@ import { STORE_TYPES } from "../../../constants";
 import { Grid, MenuItem, FormControl, InputLabel } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import { TextField, Select } from "../../ui/Field/Field";
-import SaveIcon from "@mui/icons-material/Save";
+import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
 
 const STORE_PARAMS = { store_type: STORE_TYPES.STORE };
 const today = getFormattedDate();
@@ -205,7 +205,7 @@ const SellerModal = ({ isOpen, onClose, onUpdate }) => {
               <TextField size="small" fullWidth label="Usuario y contraseña" disabled type="text" value={formData.worker?.username} placeholder="Usuario" name="username" error={!!usernameMessage} helperText={usernameHelp} sx={getCredentialsSx(!!usernameMessage)} />
             </Grid>
             <Grid item xs={12} md={12}>
-              <CustomButton fullWidth onClick={handleSubmit} disabled={isFormIncomplete || usernameTaken || usernameChecking || saving} startIcon={<SaveIcon />}>
+              <CustomButton fullWidth onClick={handleSubmit} disabled={isFormIncomplete || usernameTaken || usernameChecking || saving} startIcon={<SaveOutlinedIcon />}>
                 Crear vendedor
               </CustomButton>
             </Grid>

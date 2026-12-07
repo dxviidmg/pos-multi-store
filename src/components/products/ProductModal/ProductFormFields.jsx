@@ -1,7 +1,7 @@
 import React from "react";
 import { Grid, FormControl, InputLabel, MenuItem, Alert } from "@mui/material";
 import { TextField, Select } from "../../ui/Field/Field";
-import SaveIcon from "@mui/icons-material/Save";
+import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
 import CustomButton from "../../ui/Button/Button";
 import CatalogAutocomplete from "../shared/CatalogAutocomplete";
 import ProductImageField from "./ProductImageField";
@@ -99,7 +99,7 @@ const ProductFormFields = ({ form }) => {
             )}
 
             <Grid item xs={12} sx={{ mt: -1.5 }}>
-              <CustomButton fullWidth onClick={submit} disabled={isSubmitDisabled} startIcon={<SaveIcon />}>
+              <CustomButton fullWidth onClick={submit} disabled={isSubmitDisabled} startIcon={<SaveOutlinedIcon />}>
                 {isLoading ? "Guardando..." : formData.id ? "Editar" : "Crear"}
               </CustomButton>
             </Grid>

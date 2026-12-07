@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, Grid, Typography } from "@mui/material";
-import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
-import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
+import ArrowUpwardOutlinedIcon from "@mui/icons-material/ArrowUpwardOutlined";
+import ArrowDownwardOutlinedIcon from "@mui/icons-material/ArrowDownwardOutlined";
 
 /** Tarjeta "mejor / peor" de los tableros (tienda, día, hora…). */
 const InsightCard = ({ icon: Icon, title, best, worst }) => (
@@ -13,11 +13,11 @@ const InsightCard = ({ icon: Icon, title, best, worst }) => (
       </Box>
       <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
-          <ArrowUpwardIcon sx={{ fontSize: 14, color: "success.main" }} />
+          <ArrowUpwardOutlinedIcon sx={{ fontSize: 14, color: "success.main" }} />
           <Typography variant="body2" sx={{ fontWeight: 600 }}>{best}</Typography>
         </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
-          <ArrowDownwardIcon sx={{ fontSize: 14, color: "secondary.main" }} />
+          <ArrowDownwardOutlinedIcon sx={{ fontSize: 14, color: "secondary.main" }} />
           <Typography variant="body2" sx={{ color: "text.secondary" }}>{worst}</Typography>
         </Box>
       </Box>

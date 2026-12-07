@@ -1,6 +1,6 @@
 import React, { memo, useMemo } from "react";
-import TuneIcon from "@mui/icons-material/Tune";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
+import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import { getStockUpdateRequests } from "../../../api/stockRequests";
 import { useStoreScopedList } from "../../../hooks/useStoreScopedList";
 import HeaderPopoverMenu from "../HeaderPopoverMenu/HeaderPopoverMenu";
@@ -19,13 +19,13 @@ const StockRequestMenu = () => {
 
   return (
     <HeaderPopoverMenu
-      icon={<TuneIcon />}
+      icon={<TuneOutlinedIcon />}
       tooltip="Solicitudes de ajuste"
       title="Solicitudes de ajuste"
       badgeCount={items.length}
       onOpen={refresh}
       isEmpty={items.length === 0}
-      emptyIcon={CheckCircleOutlineIcon}
+      emptyIcon={CheckCircleOutlineOutlinedIcon}
       emptyText="Sin solicitudes pendientes"
     >
       {grouped.map(([store, count], i) => (

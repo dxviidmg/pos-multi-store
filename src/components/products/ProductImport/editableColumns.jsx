@@ -1,8 +1,8 @@
 import React from "react";
 import { Box, MenuItem } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SaveIcon from "@mui/icons-material/Save";
-import DeleteIcon from "@mui/icons-material/Delete";
+import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import CustomButton from "../../ui/Button/Button";
 import CustomTooltip from "../../ui/Tooltip";
 import { formatCurrency } from "../../../utils/currency";
@@ -71,12 +71,12 @@ export const getRowActionsColumn = ({ drafts, onSave, onRemove, disabled }) => (
     <Box sx={{ display: "flex", gap: 0.5, justifyContent: "center" }}>
       <CustomTooltip text="Guardar cambios">
         <CustomButton disabled={disabled || !drafts[row.excel_row]} onClick={() => onSave(row)}>
-          <SaveIcon />
+          <SaveOutlinedIcon />
         </CustomButton>
       </CustomTooltip>
       <CustomTooltip text="Quitar producto">
         <CustomButton disabled={disabled} onClick={() => onRemove(row)}>
-          <DeleteIcon />
+          <DeleteOutlinedIcon />
         </CustomButton>
       </CustomTooltip>
     </Box>

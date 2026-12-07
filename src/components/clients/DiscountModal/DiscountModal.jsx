@@ -5,7 +5,7 @@ import { createDiscount } from "../../../api/discounts";
 import { useCrudMutation } from "../../../hooks/useCrudMutation";
 import { Box } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import DiscountIcon from "@mui/icons-material/Discount";
+import DiscountOutlinedIcon from "@mui/icons-material/DiscountOutlined";
 
 const DUPLICATE_DISCOUNT_ERROR = "discount with this discount percentage already exists.";
 
@@ -51,7 +51,7 @@ const DiscountModal = ({ isOpen, onClose }) => {
           <CustomButton
             onClick={handleSave}
             disabled={!discountPercentage || createMutation.isPending}
-            startIcon={<DiscountIcon />}
+            startIcon={<DiscountOutlinedIcon />}
           >
             Crear descuento
           </CustomButton>

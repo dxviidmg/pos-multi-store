@@ -1,9 +1,9 @@
 import React, { memo } from "react";
 import { Typography } from "@mui/material";
-import EditIcon from "@mui/icons-material/Edit";
-import CameraAltIcon from "@mui/icons-material/CameraAlt";
-import HistoryIcon from "@mui/icons-material/History";
-import ChecklistIcon from "@mui/icons-material/Checklist";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import CameraAltOutlinedIcon from "@mui/icons-material/CameraAltOutlined";
+import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
+import ChecklistOutlinedIcon from "@mui/icons-material/ChecklistOutlined";
 import LabelValue from "../../ui/LabelValue/LabelValue";
 import GridCardBase, { GridCardAction } from "../shared/GridCardBase";
 import { formatCurrency } from "../../../utils/utils";
@@ -30,11 +30,11 @@ const ProductGridCard = ({ product, onEdit, onPriceLogs, onStoreStock, onCameraP
       onClick={() => onEdit?.(product)}
       actions={!isSeller(user) && (
         <>
-          <GridCardAction text="Editar" onClick={() => onEdit?.(product)} Icon={EditIcon} />
-          <GridCardAction text="Tomar foto" onClick={() => onCameraPhoto?.(product)} Icon={CameraAltIcon} />
-          <GridCardAction text="Historial" onClick={() => onPriceLogs?.(product)} Icon={HistoryIcon} />
+          <GridCardAction text="Editar" onClick={() => onEdit?.(product)} Icon={EditOutlinedIcon} />
+          <GridCardAction text="Tomar foto" onClick={() => onCameraPhoto?.(product)} Icon={CameraAltOutlinedIcon} />
+          <GridCardAction text="Historial" onClick={() => onPriceLogs?.(product)} Icon={HistoryOutlinedIcon} />
           {owner && (
-            <GridCardAction text="Stock en tiendas" onClick={() => onStoreStock?.(product)} Icon={ChecklistIcon} />
+            <GridCardAction text="Stock en tiendas" onClick={() => onStoreStock?.(product)} Icon={ChecklistOutlinedIcon} />
           )}
         </>
       )}

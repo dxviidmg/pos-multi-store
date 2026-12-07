@@ -3,7 +3,7 @@ import { Chip, FormLabel } from "@mui/material";
 import { alpha, darken } from "@mui/material/styles";
 import { colors } from "../../../theme/colors";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
-import MoneyOffIcon from "@mui/icons-material/MoneyOff";
+import MoneyOffOutlinedIcon from "@mui/icons-material/MoneyOffOutlined";
 import CustomButton from "../../ui/Button/Button";
 import { usePrinterStatus } from "../../../hooks/usePrinterStatus";
 
@@ -39,7 +39,7 @@ const PaymentSubmitPanel = ({ printer, disabled, onSubmit, children, compact = f
 
   if (compact) {
     return (
-      <CustomButton color="success" disabled={disabled} fullWidth onClick={onSubmit} startIcon={<MoneyOffIcon />} sx={CONFIRM_SX}>
+      <CustomButton color="success" disabled={disabled} fullWidth onClick={onSubmit} startIcon={<MoneyOffOutlinedIcon />} sx={CONFIRM_SX}>
         {children}
       </CustomButton>
     );
@@ -50,7 +50,7 @@ const PaymentSubmitPanel = ({ printer, disabled, onSubmit, children, compact = f
       <FormLabel sx={{ display: "block", textAlign: "center" }}>
         {printer ? "Con impresión de ticket" : "Sin impresión de ticket"}
       </FormLabel>
-      <CustomButton color="success" disabled={disabled} fullWidth onClick={onSubmit} startIcon={<MoneyOffIcon />} sx={{ ...CONFIRM_SX, mt: 1 }}>
+      <CustomButton color="success" disabled={disabled} fullWidth onClick={onSubmit} startIcon={<MoneyOffOutlinedIcon />} sx={{ ...CONFIRM_SX, mt: 1 }}>
         {children}
       </CustomButton>
       {printer && (

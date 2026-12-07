@@ -1,7 +1,7 @@
 import React from "react";
 import { IconButton } from "@mui/material";
-import ScaleIcon from "@mui/icons-material/Scale";
-import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import ScaleOutlinedIcon from "@mui/icons-material/ScaleOutlined";
+import AttachMoneyOutlinedIcon from "@mui/icons-material/AttachMoneyOutlined";
 import { QUANTITY_MODES, getSaleModeLabel, isCustomSaleMode } from "./quantityRules";
 
 const VARIANT_SX = {
@@ -19,7 +19,7 @@ const ICON_SX = { fontSize: 14, mr: 0.3 };
 const SaleModeButton = ({ item, mode, onToggle, variant = "table" }) => {
   const active = isCustomSaleMode(mode);
   const label = getSaleModeLabel(item, mode);
-  const Icon = mode === QUANTITY_MODES.AMOUNT ? AttachMoneyIcon : ScaleIcon;
+  const Icon = mode === QUANTITY_MODES.AMOUNT ? AttachMoneyOutlinedIcon : ScaleOutlinedIcon;
 
   return (
     <IconButton

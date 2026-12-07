@@ -4,8 +4,8 @@ import CustomButton from "../../ui/Button/Button";
 import SimpleTable from "../../ui/SimpleTable/SimpleTable";
 import { Grid, Alert } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SaveIcon from "@mui/icons-material/Save";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
+import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 import { updatePricesProducts } from "../../../api/products";
 import { showSuccess, showRequestError } from "../../../utils/alerts";
 import { formatCurrency } from "../../../utils/utils";
@@ -109,7 +109,7 @@ const PriceUpdateModal = ({ isOpen, onClose, selectedProducts, onSuccess }) => {
               <CustomButton
                 fullWidth
                 onClick={() => setConfirmedDifferentPrices(true)}
-                startIcon={<WarningAmberIcon />}
+                startIcon={<WarningAmberOutlinedIcon />}
                 color="warning"
               >
                 Continuar con la actualización masiva
@@ -151,7 +151,7 @@ const PriceUpdateModal = ({ isOpen, onClose, selectedProducts, onSuccess }) => {
               />
             </Grid>
             <Grid item xs={12}>
-              <CustomButton fullWidth onClick={handleSubmit} disabled={isFormEmpty || priceErrors.hasAnyError || isLoading} startIcon={<SaveIcon />}>
+              <CustomButton fullWidth onClick={handleSubmit} disabled={isFormEmpty || priceErrors.hasAnyError || isLoading} startIcon={<SaveOutlinedIcon />}>
                 {isLoading ? "Actualizando..." : "Actualizar precios"}
               </CustomButton>
             </Grid>

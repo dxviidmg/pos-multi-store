@@ -1,9 +1,9 @@
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import CancelIcon from "@mui/icons-material/Cancel";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import CancelOutlinedIcon from "@mui/icons-material/CancelOutlined";
 
 export const chooseIcon = (condition) => {
   if (condition) {
-    return <CheckCircleIcon sx={{ color: "success.main" }} />;
+    return <CheckCircleOutlinedIcon sx={{ color: "success.main" }} />;
   }
-  return <CancelIcon sx={{ color: "error.main" }} />;
+  return <CancelOutlinedIcon sx={{ color: "error.main" }} />;
 };

@@ -10,11 +10,11 @@ import { CustomSpinner } from "../../ui/Spinner/Spinner";
 import PageHeader from "../../ui/PageHeader";
 import { Grid, Box, Typography, Stack } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import DownloadIcon from "@mui/icons-material/Download";
-import PaymentIcon from "@mui/icons-material/Payment";
-import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
-import PointOfSaleIcon from "@mui/icons-material/PointOfSale";
-import ReceiptIcon from "@mui/icons-material/Receipt";
+import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import PaymentOutlinedIcon from "@mui/icons-material/PaymentOutlined";
+import AccountBalanceWalletOutlinedIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
+import PointOfSaleOutlinedIcon from "@mui/icons-material/PointOfSaleOutlined";
+import ReceiptOutlinedIcon from "@mui/icons-material/ReceiptOutlined";
 import { logger } from "../../../utils/logger";
 
 const summaryColumns = [
@@ -94,7 +94,7 @@ const CashSummary = () => {
 
       <Grid item xs={12} className="card">
         <PageHeader title="Corte de caja">
-          <CustomButton fullWidth onClick={handleExport} startIcon={<DownloadIcon />}>
+          <CustomButton fullWidth onClick={handleExport} startIcon={<DownloadOutlinedIcon />}>
             Descargar corte
           </CustomButton>
         </PageHeader>
@@ -114,7 +114,7 @@ const CashSummary = () => {
         <Grid container spacing={3}>
           <Grid item xs={12} md={4}>
             <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
-              <PaymentIcon color="primary" />
+              <PaymentOutlinedIcon color="primary" />
               <Typography variant="h6">Métodos de pago</Typography>
             </Stack>
             <SimpleTable noDataComponent="Sin datos" data={paymentMethodsSummary} columns={summaryColumns} />
@@ -122,7 +122,7 @@ const CashSummary = () => {
 
           <Grid item xs={12} md={4}>
             <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
-              <ReceiptIcon color="primary" />
+              <ReceiptOutlinedIcon color="primary" />
               <Typography variant="h6">Ventas y apartados</Typography>
             </Stack>
             <SimpleTable noDataComponent="Sin datos" data={salesSummary} columns={summaryColumns} />
@@ -130,7 +130,7 @@ const CashSummary = () => {
 
           <Grid item xs={12} md={4}>
             <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
-              <AccountBalanceWalletIcon color="primary" />
+              <AccountBalanceWalletOutlinedIcon color="primary" />
               <Typography variant="h6">Flujo de caja</Typography>
             </Stack>
             <SimpleTable noDataComponent="Sin datos" data={cashFlowSummary} columns={summaryColumns} />
@@ -138,7 +138,7 @@ const CashSummary = () => {
 
           <Grid item xs={12}>
             <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
-              <PointOfSaleIcon color="primary" />
+              <PointOfSaleOutlinedIcon color="primary" />
               <Typography variant="h6">Resumen general</Typography>
             </Stack>
             <SimpleTable noDataComponent="Sin datos" data={totalSummary} columns={totalColumns} />

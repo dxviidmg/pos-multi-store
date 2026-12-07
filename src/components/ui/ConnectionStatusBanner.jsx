@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Snackbar, Alert, AlertTitle, Box } from "@mui/material";
-import WifiOffIcon from "@mui/icons-material/WifiOff";
-import WifiIcon from "@mui/icons-material/Wifi";
+import WifiOffOutlinedIcon from "@mui/icons-material/WifiOffOutlined";
+import WifiOutlinedIcon from "@mui/icons-material/WifiOutlined";
 import { useOnlineStatus } from "../../hooks/useOnlineStatus";
 
 const RESTORED_DURATION_MS = 3000;
@@ -54,7 +54,7 @@ const ConnectionStatusBanner = () => {
         <Alert
           severity="error"
           variant="filled"
-          icon={<WifiOffIcon />}
+          icon={<WifiOffOutlinedIcon />}
           sx={alertSx}
         >
           <AlertTitle sx={{ fontWeight: 700, mb: 0.25 }}>
@@ -77,7 +77,7 @@ const ConnectionStatusBanner = () => {
         <Alert
           severity="success"
           variant="filled"
-          icon={<WifiIcon />}
+          icon={<WifiOutlinedIcon />}
           onClose={() => setShowRestored(false)}
           sx={{ ...alertSx, fontWeight: 600 }}
         >

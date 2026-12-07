@@ -6,7 +6,7 @@ import { CustomSpinner } from "../../ui/Spinner/Spinner";
 import { Box, Grid } from "@mui/material";
 import PageHeader from "../../ui/PageHeader";
 import { showRequestError } from "../../../utils/alerts";
-import AssessmentIcon from "@mui/icons-material/Assessment";
+import AssessmentOutlinedIcon from "@mui/icons-material/AssessmentOutlined";
 
 const ProductAudit = () => {
   const [syncData, setSyncData] = useState(null);
@@ -44,7 +44,7 @@ const ProductAudit = () => {
         <PageHeader title="Auditoría de productos" />
         <Grid container spacing={2}>
           <Grid item xs={12}>
-            <CustomButton fullWidth onClick={runCatalogAudit} startIcon={<AssessmentIcon />}>
+            <CustomButton fullWidth onClick={runCatalogAudit} startIcon={<AssessmentOutlinedIcon />}>
               Auditar catálogo
             </CustomButton>
           </Grid>
@@ -62,7 +62,7 @@ const ProductAudit = () => {
           </Grid>
 
           <Grid item xs={12}>
-            <CustomButton fullWidth onClick={runActivityAudit} startIcon={<AssessmentIcon />}>
+            <CustomButton fullWidth onClick={runActivityAudit} startIcon={<AssessmentOutlinedIcon />}>
               Auditar actividad
             </CustomButton>
             <Box sx={{ mt: 2 }}>

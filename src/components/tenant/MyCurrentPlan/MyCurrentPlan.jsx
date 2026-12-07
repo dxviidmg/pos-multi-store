@@ -9,7 +9,7 @@ import { isOwner as isOwnerUser } from "../../../constants/routeAccess";
 import { CustomSpinner } from "../../ui/Spinner/Spinner";
 import { Grid, Typography, Box, Alert } from "@mui/material";
 import { showRequestError, showSuccess } from "../../../utils/alerts";
-import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import { logger } from "../../../utils/logger";
 import { formatLongDate } from "../../../utils/date";
 import CustomButton from "../../ui/Button/Button";
@@ -142,7 +142,7 @@ const MyCurrentPlan = () => {
 
       <Grid item xs={12} className="card" sx={{ mt: 3 }}>
         <Typography variant="h6" sx={{ mb: 2, display: "flex", alignItems: "center", gap: 1 }}>
-          <CalendarTodayIcon fontSize="small" /> Fechas del negocio
+          <CalendarTodayOutlinedIcon fontSize="small" /> Fechas del negocio
         </Typography>
         {tenantDates ? (
           <Grid container spacing={3}>

@@ -1,8 +1,8 @@
 import React, { memo } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Box } from "@mui/material";
-import NotificationImportantIcon from "@mui/icons-material/NotificationImportant";
-import SendIcon from "@mui/icons-material/Send";
+import NotificationImportantOutlinedIcon from "@mui/icons-material/NotificationImportantOutlined";
+import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
 import { useUser } from "../../../context/UserContext";
 import { isOwner } from "../../../constants/routeAccess";
 
@@ -17,7 +17,7 @@ const StockRequestAlert = ({ onClose }) => {
       severity="info"
       variant="filled"
       sx={{ py: 0 }}
-      icon={<NotificationImportantIcon fontSize="inherit" />}
+      icon={<NotificationImportantOutlinedIcon fontSize="inherit" />}
       onClose={onClose}
     >
       {isOwner(user) ? (
@@ -27,7 +27,7 @@ const StockRequestAlert = ({ onClose }) => {
           </Box>.</strong>
       ) : (
         <>
-          <strong>¿Ves un stock incorrecto?</strong> Usa el icono <SendIcon sx={{ fontSize: 14, verticalAlign: "middle" }} /> para solicitar un ajuste.
+          <strong>¿Ves un stock incorrecto?</strong> Usa el icono <SendOutlinedIcon sx={{ fontSize: 14, verticalAlign: "middle" }} /> para solicitar un ajuste.
         </>
       )}
     </Alert>
