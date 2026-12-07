@@ -5,7 +5,7 @@ import CustomButton from "../../ui/Button/Button";
 import { useTransfers, useDeleteTransfer } from "../../../hooks/useTransfers";
 import { Grid, MenuItem, FormControl, InputLabel } from "@mui/material";
 import { TextField, Select } from "../../ui/Field/Field";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import { RemoveActionIcon } from "../../ui/Icons/actionIcons";
 import PageHeader from "../../ui/PageHeader";
 import CustomTooltip from "../../ui/Tooltip";
 
@@ -80,7 +80,7 @@ const TransferList = () => {
             cell: (row) => (
               <CustomTooltip text="Eliminar">
                 <CustomButton onClick={() => handleDelete(row)} disabled={row.description.includes("enviar")}>
-                  <DeleteOutlinedIcon />
+                  <RemoveActionIcon />
                 </CustomButton>
               </CustomTooltip>
             ),

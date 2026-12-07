@@ -14,7 +14,7 @@ import { getPendingTransfersDashboard } from "../../../api/dashboards";
 import { CHART_LEGEND_TOP, CHART_TICK_STYLE } from "./chartStyles";
 import WarningOutlinedIcon from "@mui/icons-material/WarningOutlined";
 import InventoryOutlinedIcon from "@mui/icons-material/InventoryOutlined";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import { DownloadActionIcon } from "../../ui/Icons/actionIcons";
 import DashboardHeader from "./DashboardHeader";
 
 const TITLE = "Traspasos pendientes";
@@ -145,7 +145,7 @@ const PendingTransfersDashboard = () => {
       <Box className="card" sx={{ mb: 0, mt: 3 }}>
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
           <Typography variant="h6" sx={{ fontWeight: 600 }}>Traspasos pendientes</Typography>
-          <CustomButton onClick={handleDownload} disabled={!transfers?.length} startIcon={<DownloadOutlinedIcon />}>
+          <CustomButton onClick={handleDownload} disabled={!transfers?.length} startIcon={<DownloadActionIcon />}>
             Descargar
           </CustomButton>
         </Box>

@@ -6,7 +6,7 @@ import { formatTimeFromDate } from "../../../utils/date";
 import { STORAGE_KEYS } from "../../../constants/storageKeys";
 import { readString, removeKey, writeString } from "../../../utils/storage";
 import { Grid, Typography, Alert, Box, Divider } from "@mui/material";
-import RestartAltOutlinedIcon from "@mui/icons-material/RestartAltOutlined";
+import { SyncActionIcon } from "../../ui/Icons/actionIcons";
 import SyncOutlinedIcon from "@mui/icons-material/SyncOutlined";
 
 const DEPLOY_MINUTES = 3;
@@ -70,7 +70,7 @@ function RestartService() {
       <Divider sx={{ mb: 3 }} />
 
       <Box sx={{ display: "flex", justifyContent: "center", mb: 3 }}>
-        <CustomButton onClick={handleRedeploy} disabled={!!isDisabled || isLoading} startIcon={<RestartAltOutlinedIcon />}>
+        <CustomButton onClick={handleRedeploy} disabled={!!isDisabled || isLoading} startIcon={<SyncActionIcon />}>
           {isLoading ? "Sincronizando..." : "Sincronizar ahora"}
         </CustomButton>
       </Box>

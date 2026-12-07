@@ -10,9 +10,7 @@ import { useModal } from "../../../hooks/useModal";
 import { isOwner, isSeller as isSellerUser } from "../../../constants/routeAccess";
 import DateRangeFilter from "../../ui/DateRangeFilter/DateRangeFilter";
 import { Grid } from "@mui/material";
-import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import { AddActionIcon, EditActionIcon, RemoveActionIcon } from "../../ui/Icons/actionIcons";
 import PageHeader from "../../ui/PageHeader";
 import { showSuccess, showConfirm, showRequestError } from "../../../utils/alerts";
 
@@ -87,7 +85,7 @@ const CashFlowList = () => {
           <CustomButton
             fullWidth
             onClick={() => cashFlowModal.open()}
-            startIcon={<AddCircleOutlinedIcon />}
+            startIcon={<AddActionIcon />}
           >
             Crear movimiento
           </CustomButton>
@@ -122,12 +120,12 @@ const CashFlowList = () => {
                 <>
                   <CustomTooltip text="Editar movimiento">
                     <CustomButton onClick={() => cashFlowModal.open(row)}>
-                      <EditOutlinedIcon />
+                      <EditActionIcon />
                     </CustomButton>
                   </CustomTooltip>
                   <CustomTooltip text="Eliminar movimiento">
                     <CustomButton onClick={() => handleDelete(row)}>
-                      <DeleteOutlinedIcon />
+                      <RemoveActionIcon />
                     </CustomButton>
                   </CustomTooltip>
                 </>

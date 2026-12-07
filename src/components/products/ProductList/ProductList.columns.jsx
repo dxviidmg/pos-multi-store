@@ -1,9 +1,8 @@
 import React from "react";
 import CustomButton from "../../ui/Button/Button";
 import CustomTooltip from "../../ui/Tooltip";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import { EditActionIcon, HistoryActionIcon } from "../../ui/Icons/actionIcons";
 import ChecklistOutlinedIcon from "@mui/icons-material/ChecklistOutlined";
-import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
 import CameraAltOutlinedIcon from "@mui/icons-material/CameraAltOutlined";
 import { formatCurrency } from "../../../utils/utils";
 
@@ -31,7 +30,7 @@ export const getProductColumns = ({ owner, seller, onEdit, onCameraPhoto, onPric
       <>
         <CustomTooltip text="Editar producto">
           <CustomButton onClick={() => onEdit(row)}>
-            <EditOutlinedIcon />
+            <EditActionIcon />
           </CustomButton>
         </CustomTooltip>
         <CustomTooltip text="Tomar foto">
@@ -41,7 +40,7 @@ export const getProductColumns = ({ owner, seller, onEdit, onCameraPhoto, onPric
         </CustomTooltip>
         <CustomTooltip text="Historial de precios">
           <CustomButton onClick={() => onPriceLogs(row)}>
-            <HistoryOutlinedIcon />
+            <HistoryActionIcon />
           </CustomButton>
         </CustomTooltip>
         {owner && (

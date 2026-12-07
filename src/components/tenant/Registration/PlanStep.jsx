@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from "react";
 import { Box, Typography, CircularProgress, Slider } from "@mui/material";
-import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
+import { BackActionIcon } from "../../ui/Icons/actionIcons";
 import CustomButton from "../../ui/Button/Button";
 import { formatCurrency } from "../../../utils/utils";
 import { primaryButtonSx, secondaryButtonSx } from "./Registration.styles";
@@ -64,7 +64,7 @@ const PlanStep = ({ plans, plansLoading, selectedPlan, onSelectPlan, onBack, onS
     <Box sx={{ display: "flex", gap: 1.5, mt: 2.5 }}>
       <CustomButton
         onClick={onBack}
-        startIcon={<ArrowBackOutlinedIcon sx={{ fontSize: "16px !important" }} />}
+        startIcon={<BackActionIcon sx={{ fontSize: "16px !important" }} />}
         sx={secondaryButtonSx}
       >
         Atrás

@@ -1,8 +1,7 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { Grid } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import { DownloadActionIcon, SearchActionIcon } from "../../ui/Icons/actionIcons";
 import DataTable from "../../ui/DataTable/DataTable";
 import CustomButton from "../../ui/Button/Button";
 import PageHeader from "../../ui/PageHeader";
@@ -67,7 +66,7 @@ const StoreProductAuditList = () => {
               loaded={loaded}
             />
             <Grid item xs={12} md={3}>
-              <CustomButton fullWidth onClick={fetchStoreProducts} startIcon={<SearchOutlinedIcon />}>
+              <CustomButton fullWidth onClick={fetchStoreProducts} startIcon={<SearchActionIcon />}>
                 Buscar
               </CustomButton>
             </Grid>
@@ -76,7 +75,7 @@ const StoreProductAuditList = () => {
                 fullWidth
                 onClick={() => downloadStoreProducts(storeProducts, "Reporte Inventario a verificar " + user.store_name)}
                 disabled={storeProducts.length === 0}
-                startIcon={<DownloadOutlinedIcon />}
+                startIcon={<DownloadActionIcon />}
               >
                 Descargar inventario
               </CustomButton>

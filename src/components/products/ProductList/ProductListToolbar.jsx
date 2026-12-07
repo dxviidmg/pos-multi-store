@@ -1,7 +1,6 @@
 import React from "react";
 import { Grid } from "@mui/material";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import { DownloadActionIcon, RemoveActionIcon } from "../../ui/Icons/actionIcons";
 import TextFormatOutlinedIcon from "@mui/icons-material/TextFormatOutlined";
 import PriceChangeOutlinedIcon from "@mui/icons-material/PriceChangeOutlined";
 import CustomButton from "../../ui/Button/Button";
@@ -63,12 +62,12 @@ const ProductListToolbar = ({
       )}
 
       <Grid item xs={12} md={3}>
-        <CustomButton fullWidth onClick={onDownload} disabled={!canDownload} startIcon={<DownloadOutlinedIcon />}>
+        <CustomButton fullWidth onClick={onDownload} disabled={!canDownload} startIcon={<DownloadActionIcon />}>
           Descargar
         </CustomButton>
       </Grid>
       <Grid item xs={12} md={3}>
-        <CustomButton fullWidth onClick={onDelete} disabled={selectedCount === 0 || !owner} startIcon={<DeleteOutlinedIcon />}>
+        <CustomButton fullWidth onClick={onDelete} disabled={selectedCount === 0 || !owner} startIcon={<RemoveActionIcon />}>
           Eliminar
         </CustomButton>
       </Grid>

@@ -4,7 +4,7 @@ import CustomButton from "../../ui/Button/Button";
 import SimpleTable from "../../ui/SimpleTable/SimpleTable";
 import { Grid, Alert } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
+import { SaveActionIcon } from "../../ui/Icons/actionIcons";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 import { updatePricesProducts } from "../../../api/products";
 import { showSuccess, showRequestError } from "../../../utils/alerts";
@@ -151,7 +151,7 @@ const PriceUpdateModal = ({ isOpen, onClose, selectedProducts, onSuccess }) => {
               />
             </Grid>
             <Grid item xs={12}>
-              <CustomButton fullWidth onClick={handleSubmit} disabled={isFormEmpty || priceErrors.hasAnyError || isLoading} startIcon={<SaveOutlinedIcon />}>
+              <CustomButton fullWidth onClick={handleSubmit} disabled={isFormEmpty || priceErrors.hasAnyError || isLoading} startIcon={<SaveActionIcon />}>
                 {isLoading ? "Actualizando..." : "Actualizar precios"}
               </CustomButton>
             </Grid>

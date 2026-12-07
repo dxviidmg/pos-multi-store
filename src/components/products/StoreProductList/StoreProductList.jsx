@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Grid, useMediaQuery, useTheme } from "@mui/material";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import { DownloadActionIcon } from "../../ui/Icons/actionIcons";
 import DataTable from "../../ui/DataTable/DataTable";
 import CustomButton from "../../ui/Button/Button";
 import CardGallery from "../../ui/CardGallery/CardGallery";
@@ -93,7 +93,7 @@ const StoreProductList = () => {
                   fullWidth
                   onClick={() => downloadStoreProducts(storeProducts, "Reporte Inventario " + user.store_name)}
                   disabled={storeProducts.length === 0}
-                  startIcon={<DownloadOutlinedIcon />}
+                  startIcon={<DownloadActionIcon />}
                 >
                   Descargar
                 </CustomButton>

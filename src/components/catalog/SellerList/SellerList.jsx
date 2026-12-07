@@ -12,9 +12,7 @@ import UserManagementModals from "../../ui/UserModals/UserManagementModals";
 import PageHeader from "../../ui/PageHeader";
 import DateRangeFilter from "../../ui/DateRangeFilter/DateRangeFilter";
 import { Grid } from "@mui/material";
-import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import LockResetOutlinedIcon from "@mui/icons-material/LockResetOutlined";
+import { AddActionIcon, EditActionIcon, PasswordActionIcon } from "../../ui/Icons/actionIcons";
 import { useUser } from "../../../context/UserContext";
 import CustomTooltip from "../../ui/Tooltip";
 
@@ -77,7 +75,7 @@ const SellerList = () => {
       <Grid container>
         <Grid item xs={12} className="card">
           <PageHeader title="Vendedores">
-            <CustomButton fullWidth onClick={() => sellerModal.open()} startIcon={<AddOutlinedIcon />}>
+            <CustomButton fullWidth onClick={() => sellerModal.open()} startIcon={<AddActionIcon />}>
               Nuevo vendedor
             </CustomButton>
           </PageHeader>
@@ -121,12 +119,12 @@ const SellerList = () => {
                   <>
                     <CustomTooltip text="Editar usuario">
                       <CustomButton onClick={() => handleOpenEditUser(row.worker.id)}>
-                        <EditOutlinedIcon />
+                        <EditActionIcon />
                       </CustomButton>
                     </CustomTooltip>
                     <CustomTooltip text="Cambiar contraseña">
                       <CustomButton onClick={() => handleOpenChangePassword(row.worker.id)}>
-                        <LockResetOutlinedIcon />
+                        <PasswordActionIcon />
                       </CustomButton>
                     </CustomTooltip>
                   </>

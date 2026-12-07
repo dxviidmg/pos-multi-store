@@ -6,7 +6,7 @@ import { createStore } from "../../../api/stores";
 import { STORE_TYPES } from "../../../constants";
 import { Box, Grid, MenuItem, FormControl, InputLabel, InputAdornment, Typography } from "@mui/material";
 import { TextField, Select } from "../../ui/Field/Field";
-import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
+import { AddActionIcon } from "../../ui/Icons/actionIcons";
 import StoreIcon from "@mui/icons-material/StoreOutlined";
 import WarehouseIcon from "@mui/icons-material/WarehouseOutlined";
 import LocationOnIcon from "@mui/icons-material/LocationOnOutlined";
@@ -135,7 +135,7 @@ const CreateStoreModal = ({ isOpen, onClose, onCreated }) => {
               fullWidth
               onClick={handleSubmit}
               disabled={isFormIncomplete || loading}
-              startIcon={<SaveOutlinedIcon />}
+              startIcon={<AddActionIcon />}
               sx={{ height: "40px", mt: 0.5 }}
             >
               {loading ? "Guardando..." : "Crear tienda"}

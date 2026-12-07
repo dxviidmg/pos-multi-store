@@ -9,7 +9,7 @@ import { useForm } from "../../../hooks/useForm";
 import CustomButton from "../../ui/Button/Button";
 import { Grid, MenuItem, FormControl, InputLabel } from "@mui/material";
 import { Select } from "../../ui/Field/Field";
-import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
+import { SwapActionIcon } from "../../ui/Icons/actionIcons";
 import PageHeader from "../../ui/PageHeader";
 
 const REASSIGN_TYPE = [
@@ -106,7 +106,7 @@ const ProductReassign = () => {
             </FormControl>
           </Grid>
           <Grid item xs={12} md={3}>
-            <CustomButton fullWidth disabled={isFormIncomplete} onClick={handleReassignProducts} startIcon={<SwapHorizOutlinedIcon />}>
+            <CustomButton fullWidth disabled={isFormIncomplete} onClick={handleReassignProducts} startIcon={<SwapActionIcon />}>
               Reasignar
             </CustomButton>
           </Grid>

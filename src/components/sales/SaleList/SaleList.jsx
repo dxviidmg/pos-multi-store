@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Grid } from "@mui/material";
-import BlockOutlinedIcon from "@mui/icons-material/BlockOutlined";
-import UndoOutlinedIcon from "@mui/icons-material/UndoOutlined";
+import { CancelActionIcon, RefundActionIcon } from "../../ui/Icons/actionIcons";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import ErrorOutlinedIcon from "@mui/icons-material/ErrorOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
@@ -151,19 +150,19 @@ const SaleList = () => {
                 <>
                   {row.is_canceled ? (
                     <CustomTooltip text={row.reason_cancel || "Sin motivo"}>
-                      <CustomButton disabled><BlockOutlinedIcon color="error" /></CustomButton>
+                      <CustomButton disabled><CancelActionIcon color="error" /></CustomButton>
                     </CustomTooltip>
                   ) : (
                     <>
                       {printer && <PrintTicketButton sale={row} />}
                       {row.has_return ? (
                         <CustomTooltip text={row.reason_return || "Sin motivo"}>
-                          <CustomButton disabled><UndoOutlinedIcon color="info" /></CustomButton>
+                          <CustomButton disabled><RefundActionIcon color="info" /></CustomButton>
                         </CustomTooltip>
                       ) : canCancel(row, user) && (
                         <CustomTooltip text="Devolución">
                           <CustomButton onClick={() => saleModal.open(row)}>
-                            <UndoOutlinedIcon />
+                            <RefundActionIcon />
                           </CustomButton>
                         </CustomTooltip>
                       )}

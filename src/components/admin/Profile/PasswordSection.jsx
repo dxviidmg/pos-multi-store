@@ -6,6 +6,7 @@ import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
+import { PasswordActionIcon } from "../../ui/Icons/actionIcons";
 import CustomTooltip from "../../ui/Tooltip";
 import ProfileCard from "./ProfileCard";
 import { getConfirmFieldProps, getConfirmState } from "../../ui/UserModals/passwordConfirm";
@@ -77,7 +78,7 @@ const PasswordSection = ({ userId }) => {
         delay={120}
         action={
           <CustomButton
-            startIcon={<LockOutlinedIcon />}
+            startIcon={<PasswordActionIcon />}
             onClick={handleSave}
             disabled={saving || isIncomplete || confirmState === "mismatch"}
             fullWidth

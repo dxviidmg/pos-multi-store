@@ -11,7 +11,7 @@ import StoreSelect from "../../ui/StoreSelect/StoreSelect";
 import { chooseIcon } from "../../ui/Icons/Icons";
 import { Grid, MenuItem, FormControl, InputLabel, Autocomplete } from "@mui/material";
 import { TextField, Select } from "../../ui/Field/Field";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import { DownloadActionIcon } from "../../ui/Icons/actionIcons";
 import PageHeader from "../../ui/PageHeader";
 
 const COLUMNS = [
@@ -125,7 +125,7 @@ const LogList = () => {
               </FormControl>
             </Grid>
             <Grid item xs={12} md={3}>
-              <CustomButton fullWidth onClick={handleDownload} disabled={logs.length === 0} startIcon={<DownloadOutlinedIcon />}>
+              <CustomButton fullWidth onClick={handleDownload} disabled={logs.length === 0} startIcon={<DownloadActionIcon />}>
                 Descargar historial
               </CustomButton>
             </Grid>

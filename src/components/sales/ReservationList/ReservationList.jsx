@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { Grid } from "@mui/material";
-import AttachMoneyOutlinedIcon from "@mui/icons-material/AttachMoneyOutlined";
-import BlockOutlinedIcon from "@mui/icons-material/BlockOutlined";
-import UndoOutlinedIcon from "@mui/icons-material/UndoOutlined";
+import { CancelActionIcon, PayActionIcon, RefundActionIcon } from "../../ui/Icons/actionIcons";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import DataTable from "../../ui/DataTable/DataTable";
@@ -125,25 +123,25 @@ const ReservationList = () => {
                 <>
                   {row.is_canceled ? (
                     <CustomTooltip text={row.reason_cancel || "Sin motivo"}>
-                      <CustomButton disabled><BlockOutlinedIcon color="error" /></CustomButton>
+                      <CustomButton disabled><CancelActionIcon color="error" /></CustomButton>
                     </CustomTooltip>
                   ) : (
                     <>
                       {printer && <PrintTicketButton sale={row} />}
                       {row.has_return ? (
                         <CustomTooltip text={row.reason_return || "Sin motivo"}>
-                          <CustomButton disabled><UndoOutlinedIcon color="info" /></CustomButton>
+                          <CustomButton disabled><RefundActionIcon color="info" /></CustomButton>
                         </CustomTooltip>
                       ) : (
                         <>
                           <CustomTooltip text="Cobrar abono">
                             <CustomButton onClick={() => paymentEditModal.open(row)}>
-                              <AttachMoneyOutlinedIcon />
+                              <PayActionIcon />
                             </CustomButton>
                           </CustomTooltip>
                           <CustomTooltip text="Cancelar apartado">
                             <CustomButton onClick={() => saleModal.open(row)}>
-                              <BlockOutlinedIcon />
+                              <CancelActionIcon />
                             </CustomButton>
                           </CustomTooltip>
                         </>

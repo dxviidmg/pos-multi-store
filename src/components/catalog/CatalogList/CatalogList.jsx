@@ -6,13 +6,11 @@ import { showConfirm, showWarning } from "../../../utils/alerts";
 import { useUser } from "../../../context/UserContext";
 import { isOwner } from "../../../constants/routeAccess";
 import { useCrudMutation } from "../../../hooks/useCrudMutation";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import CustomTooltip from "../../ui/Tooltip";
 import { useModal } from "../../../hooks/useModal";
 import PageHeader from "../../ui/PageHeader";
 import { Grid } from "@mui/material";
-import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import { AddActionIcon, EditActionIcon, RemoveActionIcon } from "../../ui/Icons/actionIcons";
 
 /**
  * Listado de catálogos que solo tienen nombre (marcas, departamentos).
@@ -54,7 +52,7 @@ const CatalogList = ({ useData, queryKey, deleteFn, useCreate, useUpdate, labels
 
       <Grid item xs={12} className="card">
         <PageHeader title={labels.title}>
-          <CustomButton fullWidth onClick={() => modal.open()} startIcon={<AddOutlinedIcon />}>
+          <CustomButton fullWidth onClick={() => modal.open()} startIcon={<AddActionIcon />}>
             {labels.create}
           </CustomButton>
         </PageHeader>
@@ -66,7 +64,7 @@ const CatalogList = ({ useData, queryKey, deleteFn, useCreate, useUpdate, labels
                 fullWidth
                 onClick={handleDelete}
                 disabled={selectedRows.length === 0 || deleteMutation.isPending}
-                startIcon={<DeleteOutlinedIcon />}
+                startIcon={<RemoveActionIcon />}
               >
                 {labels.deleteSelected}
               </CustomButton>
@@ -89,7 +87,7 @@ const CatalogList = ({ useData, queryKey, deleteFn, useCreate, useUpdate, labels
               cell: (row) => (
                 <CustomTooltip text={`Editar ${labels.singular}`}>
                   <CustomButton onClick={() => modal.open(row)}>
-                    <EditOutlinedIcon />
+                    <EditActionIcon />
                   </CustomButton>
                 </CustomTooltip>
               ),

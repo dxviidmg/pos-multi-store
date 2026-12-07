@@ -10,8 +10,7 @@ import { CustomSpinner } from "../../ui/Spinner/Spinner";
 import PageHeader from "../../ui/PageHeader";
 import { Grid, Box, Typography, Stack } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
-import PaymentOutlinedIcon from "@mui/icons-material/PaymentOutlined";
+import { DownloadActionIcon, PayActionIcon } from "../../ui/Icons/actionIcons";
 import AccountBalanceWalletOutlinedIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
 import PointOfSaleOutlinedIcon from "@mui/icons-material/PointOfSaleOutlined";
 import ReceiptOutlinedIcon from "@mui/icons-material/ReceiptOutlined";
@@ -94,7 +93,7 @@ const CashSummary = () => {
 
       <Grid item xs={12} className="card">
         <PageHeader title="Corte de caja">
-          <CustomButton fullWidth onClick={handleExport} startIcon={<DownloadOutlinedIcon />}>
+          <CustomButton fullWidth onClick={handleExport} startIcon={<DownloadActionIcon />}>
             Descargar corte
           </CustomButton>
         </PageHeader>
@@ -114,7 +113,7 @@ const CashSummary = () => {
         <Grid container spacing={3}>
           <Grid item xs={12} md={4}>
             <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
-              <PaymentOutlinedIcon color="primary" />
+              <PayActionIcon color="primary" />
               <Typography variant="h6">Métodos de pago</Typography>
             </Stack>
             <SimpleTable noDataComponent="Sin datos" data={paymentMethodsSummary} columns={summaryColumns} />

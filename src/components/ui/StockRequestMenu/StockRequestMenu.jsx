@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from "react";
-import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
+import { AdjustActionIcon } from "../Icons/actionIcons";
 import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import { getStockUpdateRequests } from "../../../api/stockRequests";
 import { useStoreScopedList } from "../../../hooks/useStoreScopedList";
@@ -19,7 +19,7 @@ const StockRequestMenu = () => {
 
   return (
     <HeaderPopoverMenu
-      icon={<TuneOutlinedIcon />}
+      icon={<AdjustActionIcon />}
       tooltip="Solicitudes de ajuste"
       title="Solicitudes de ajuste"
       badgeCount={items.length}

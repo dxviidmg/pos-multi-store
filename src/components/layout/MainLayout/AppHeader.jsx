@@ -15,7 +15,7 @@ import Brightness4OutlinedIcon from "@mui/icons-material/Brightness4Outlined";
 import Brightness7OutlinedIcon from "@mui/icons-material/Brightness7Outlined";
 import PersonSearchOutlinedIcon from "@mui/icons-material/PersonSearchOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
-import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
+import { BackActionIcon } from "../../ui/Icons/actionIcons";
 import { useNavigate } from "react-router-dom";
 import { colors } from "../../../theme/colors";
 import PageHelp from "../../ui/PageHelp/PageHelp";
@@ -52,7 +52,7 @@ const AppHeader = ({ user, open, themeMode, onToggleDrawer, onToggleTheme, onBac
           <Box sx={{ display: { xs: open ? "none" : "inline-flex", sm: "inline-flex" } }}>
             <CustomTooltip text="Regresar" position="bottom">
               <IconButton color="inherit" onClick={onBack} aria-label="Regresar">
-                <ArrowBackOutlinedIcon />
+                <BackActionIcon />
               </IconButton>
             </CustomTooltip>
           </Box>

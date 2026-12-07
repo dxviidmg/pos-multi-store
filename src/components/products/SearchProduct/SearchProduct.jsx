@@ -1,10 +1,9 @@
 import React, { useRef, useState } from "react";
 import { Box, Chip, Grid, InputAdornment, IconButton, CircularProgress, LinearProgress, useMediaQuery, useTheme } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import PushPinIcon from "@mui/icons-material/PushPin";
 import PushPinOutlinedIcon from "@mui/icons-material/PushPinOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import { EditActionIcon, SearchActionIcon } from "../../ui/Icons/actionIcons";
 import EditOffOutlinedIcon from "@mui/icons-material/EditOffOutlined";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import CancelOutlinedIcon from "@mui/icons-material/CancelOutlined";
@@ -82,7 +81,7 @@ const SearchProduct = ({ searchInputRef }) => {
         disabled={searching}
         sx={{ ...squareButtonSx, bgcolor: "primary.main" }}
       >
-        {searching ? <CircularProgress size={18} color="inherit" /> : <SearchOutlinedIcon fontSize="small" />}
+        {searching ? <CircularProgress size={18} color="inherit" /> : <SearchActionIcon fontSize="small" />}
       </IconButton>
     </CustomTooltip>
   );
@@ -147,7 +146,7 @@ const SearchProduct = ({ searchInputRef }) => {
               startAdornment: isTextMode && !isMobile ? (
                 <InputAdornment position="start">
                   <IconButton size="small" aria-label="Buscar" onClick={search.handleSearchProduct} disabled={searching} sx={{ p: 0.5 }}>
-                    {searching ? <CircularProgress size={18} /> : <SearchOutlinedIcon fontSize="small" />}
+                    {searching ? <CircularProgress size={18} /> : <SearchActionIcon fontSize="small" />}
                   </IconButton>
                 </InputAdornment>
               ) : null,
@@ -177,7 +176,7 @@ const SearchProduct = ({ searchInputRef }) => {
                   "&:hover": { bgcolor: isInputFocused ? "primary.dark" : "warning.dark" },
                 }}
               >
-                {isInputFocused ? <EditOutlinedIcon fontSize="small" /> : <EditOffOutlinedIcon fontSize="small" />}
+                {isInputFocused ? <EditActionIcon fontSize="small" /> : <EditOffOutlinedIcon fontSize="small" />}
               </IconButton>
             </CustomTooltip>
             {isTextMode && (

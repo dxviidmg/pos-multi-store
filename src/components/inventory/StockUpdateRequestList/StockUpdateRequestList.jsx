@@ -5,7 +5,7 @@ import CustomTooltip from "../../ui/Tooltip";
 import StatusChip from "../../ui/StatusChip";
 import { Grid } from "@mui/material";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import { RemoveActionIcon } from "../../ui/Icons/actionIcons";
 import { useUser } from "../../../context/UserContext";
 import { isOwner } from "../../../constants/routeAccess";
 import { getFormattedDateTime } from "../../../utils/utils";
@@ -105,7 +105,7 @@ const StockUpdateRequestList = () => {
                 )}
                 <CustomTooltip text="Eliminar solicitud">
                   <CustomButton onClick={() => handleDelete(row)}>
-                    <DeleteOutlinedIcon />
+                    <RemoveActionIcon />
                   </CustomButton>
                 </CustomTooltip>
               </>

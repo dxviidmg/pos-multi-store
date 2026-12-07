@@ -3,7 +3,6 @@ import DataTable from "../../ui/DataTable/DataTable";
 import CustomButton from "../../ui/Button/Button";
 import ClientModal from "../ClientModal/ClientModal";
 import DiscountModal from "../DiscountModal/DiscountModal";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { useUser } from "../../../context/UserContext";
 import { isOwner } from "../../../constants/routeAccess";
 import { getFormattedDate, formatCurrency } from "../../../utils/utils";
@@ -13,7 +12,7 @@ import { useModal } from "../../../hooks/useModal";
 import Grid from "@mui/material/Grid";
 import PageHeader from "../../ui/PageHeader";
 import DateRangeFilter from "../../ui/DateRangeFilter/DateRangeFilter";
-import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import { AddActionIcon, EditActionIcon } from "../../ui/Icons/actionIcons";
 import DiscountOutlinedIcon from "@mui/icons-material/DiscountOutlined";
 
 const ClientList = () => {
@@ -57,7 +56,7 @@ const ClientList = () => {
               </Grid>
             )}
             <Grid item xs={12} md={6}>
-              <CustomButton fullWidth onClick={() => clientModal.open()} startIcon={<AddOutlinedIcon />}>
+              <CustomButton fullWidth onClick={() => clientModal.open()} startIcon={<AddActionIcon />}>
                 Nuevo cliente
               </CustomButton>
             </Grid>
@@ -101,7 +100,7 @@ const ClientList = () => {
               cell: (row) => (
                 <CustomTooltip text="Editar cliente">
                   <CustomButton onClick={() => clientModal.open(row)}>
-                    <EditOutlinedIcon />
+                    <EditActionIcon />
                   </CustomButton>
                 </CustomTooltip>
               ),

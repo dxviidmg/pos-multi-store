@@ -13,7 +13,7 @@ import CustomButton from "../Button/Button";
 import { exportToExcel } from "../../../utils/utils";
 import { logger } from "../../../utils/logger";
 import { showError, showRequestError, SUPPORT_HINT } from "../../../utils/alerts";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import { DownloadActionIcon } from "../Icons/actionIcons";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import ErrorOutlinedIcon from "@mui/icons-material/ErrorOutlined";
 import HourglassTopOutlinedIcon from "@mui/icons-material/HourglassTopOutlined";
@@ -134,7 +134,7 @@ const AuditCard = ({ title, taskId, syncResult, pollInterval = 7500 }) => {
           fullWidth
           disabled={!data || data.length === 0}
           onClick={() => exportToExcel(data, title, false)}
-          startIcon={<DownloadOutlinedIcon />}
+          startIcon={<DownloadActionIcon />}
         >
           Descargar
         </CustomButton>

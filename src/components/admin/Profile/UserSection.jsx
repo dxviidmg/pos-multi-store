@@ -3,7 +3,7 @@ import { Grid } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
 import CustomButton from "../../ui/Button/Button";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
-import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
+import { SaveActionIcon } from "../../ui/Icons/actionIcons";
 import ProfileCard from "./ProfileCard";
 import { updateUser } from "../../../api/users";
 import { showRequestError, showSuccess } from "../../../utils/alerts";
@@ -49,7 +49,7 @@ const UserSection = ({ userId, initialUser }) => {
         description="Tus datos de contacto"
         delay={60}
         action={
-          <CustomButton startIcon={<SaveOutlinedIcon />} onClick={handleSave} disabled={saving} fullWidth>
+          <CustomButton startIcon={<SaveActionIcon />} onClick={handleSave} disabled={saving} fullWidth>
             Guardar cambios
           </CustomButton>
         }

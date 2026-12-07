@@ -1,9 +1,8 @@
 import React, { memo, useState, useEffect, useRef, useCallback } from "react";
 import { ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
 import NotificationsOutlinedIcon from "@mui/icons-material/NotificationsOutlined";
-import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
-import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
+import { SendActionIcon, SwapActionIcon } from "../Icons/actionIcons";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import InboxOutlinedIcon from "@mui/icons-material/InboxOutlined";
@@ -25,11 +24,11 @@ const isWithinAllowedHours = () => {
 };
 
 const EVENT_CONFIG = {
-  transfer_created: { icon: <SwapHorizOutlinedIcon fontSize="small" />, href: "/traspasos/" },
+  transfer_created: { icon: <SwapActionIcon fontSize="small" />, href: "/traspasos/" },
   transfer_confirmed: { icon: <CheckCircleOutlinedIcon fontSize="small" color="success" />, href: "/traspasos/" },
   distribution_created: { icon: <LocalShippingOutlinedIcon fontSize="small" />, href: "/distribuciones/" },
   distribution_confirmed: { icon: <CheckCircleOutlinedIcon fontSize="small" color="success" />, href: "/distribuciones/" },
-  stock_request_created: { icon: <SendOutlinedIcon fontSize="small" />, href: "/ajustes-inventario/" },
+  stock_request_created: { icon: <SendActionIcon fontSize="small" />, href: "/ajustes-inventario/" },
   stock_request_approved: { icon: <CheckCircleOutlinedIcon fontSize="small" color="success" />, href: "/ajustes-inventario/" },
   reservation_created: { icon: <ShoppingCartOutlinedIcon fontSize="small" />, href: "/ventas/" },
 };

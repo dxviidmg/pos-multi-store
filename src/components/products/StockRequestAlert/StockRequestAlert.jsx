@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Box } from "@mui/material";
 import NotificationImportantOutlinedIcon from "@mui/icons-material/NotificationImportantOutlined";
-import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
+import { SendActionIcon } from "../../ui/Icons/actionIcons";
 import { useUser } from "../../../context/UserContext";
 import { isOwner } from "../../../constants/routeAccess";
 
@@ -27,7 +27,7 @@ const StockRequestAlert = ({ onClose }) => {
           </Box>.</strong>
       ) : (
         <>
-          <strong>¿Ves un stock incorrecto?</strong> Usa el icono <SendOutlinedIcon sx={{ fontSize: 14, verticalAlign: "middle" }} /> para solicitar un ajuste.
+          <strong>¿Ves un stock incorrecto?</strong> Usa el icono <SendActionIcon sx={{ fontSize: 14, verticalAlign: "middle" }} /> para solicitar un ajuste.
         </>
       )}
     </Alert>

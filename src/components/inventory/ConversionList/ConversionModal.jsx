@@ -3,8 +3,7 @@ import CustomModal, { ModalBody } from "../../ui/Modal/Modal";
 import CustomButton from "../../ui/Button/Button";
 import { Box, Grid, Typography, Autocomplete, CircularProgress } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
-import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
+import { AddActionIcon, SaveActionIcon, SwapActionIcon } from "../../ui/Icons/actionIcons";
 import { useCreateConversion, useUpdateConversion } from "../../../hooks/useConversions";
 import { useDebouncedSearch } from "../../../hooks/useDebouncedSearch";
 import { getProducts } from "../../../api/products";
@@ -141,7 +140,7 @@ const ConversionModal = ({ isOpen, onClose, conversion }) => {
               <Typography variant="body2" color="text.secondary">
                 1 {selectedSource?.label || "—"}
               </Typography>
-              <SwapHorizOutlinedIcon color="primary" />
+              <SwapActionIcon color="primary" />
               <Typography variant="body2" color="text.secondary">
                 {formData.factor || "?"} {selectedTarget?.label || "—"}
               </Typography>
@@ -187,7 +186,7 @@ const ConversionModal = ({ isOpen, onClose, conversion }) => {
               fullWidth
               onClick={handleSubmit}
               disabled={isFormIncomplete || loading}
-              startIcon={<SaveOutlinedIcon />}
+              startIcon={isEditing ? <SaveActionIcon /> : <AddActionIcon />}
               sx={{ height: "40px", mt: 0.5 }}
             >
               {loading ? "Guardando..." : isEditing ? "Actualizar conversión" : "Crear conversión"}

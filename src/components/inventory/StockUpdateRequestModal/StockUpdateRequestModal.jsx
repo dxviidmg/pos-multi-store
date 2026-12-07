@@ -3,7 +3,7 @@ import CustomModal, { ModalBody } from "../../ui/Modal/Modal";
 import CustomButton from "../../ui/Button/Button";
 import { Grid } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
-import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
+import { SendActionIcon } from "../../ui/Icons/actionIcons";
 import { showSuccess, showRequestError } from "../../../utils/alerts";
 import { createStockUpdateRequest } from "../../../api/stockRequests";
 
@@ -60,12 +60,12 @@ const StockUpdateRequestModal = ({ isOpen, storeProduct, onClose }) => {
               <TextField size="small" fullWidth label="Cantidad correcta" type="number" value={requestedStock} onChange={handleRequestedStockChange} inputProps={{ min: 0, max: MAX_STOCK }} />
             </Grid>
             <Grid item xs={12} md={6}>
-              <CustomButton fullWidth onClick={handleConfirmCurrent} disabled={requestedStock !== "" || loading} startIcon={<SendOutlinedIcon />}>
+              <CustomButton fullWidth onClick={handleConfirmCurrent} disabled={requestedStock !== "" || loading} startIcon={<SendActionIcon />}>
                 {loading ? "Enviando..." : "La cantidad es correcta"}
               </CustomButton>
             </Grid>
             <Grid item xs={12} md={6}>
-              <CustomButton fullWidth onClick={handleSubmit} disabled={requestedStock === "" || loading} startIcon={<SendOutlinedIcon />}>
+              <CustomButton fullWidth onClick={handleSubmit} disabled={requestedStock === "" || loading} startIcon={<SendActionIcon />}>
                 {loading ? "Enviando..." : "Solicitar ajuste"}
               </CustomButton>
             </Grid>

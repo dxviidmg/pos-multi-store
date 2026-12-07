@@ -1,8 +1,7 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
-import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import { AddActionIcon, ViewActionIcon } from "../../ui/Icons/actionIcons";
 import InventoryOutlinedIcon from "@mui/icons-material/InventoryOutlined";
-import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import SimpleTable from "../../ui/SimpleTable/SimpleTable";
 import CustomButton from "../../ui/Button/Button";
 import CustomTooltip from "../../ui/Tooltip";
@@ -27,7 +26,7 @@ const ResultActions = ({ row, movementType, allowTransfer, onAdd, onOpenStock })
         onClick={() => onAdd(row)}
         disabled={movementType === MOVEMENT_TYPES.SALE && row.available_stock === 0}
       >
-        <AddOutlinedIcon />
+        <AddActionIcon />
       </CustomButton>
     </CustomTooltip>
 
@@ -41,7 +40,7 @@ const ResultActions = ({ row, movementType, allowTransfer, onAdd, onOpenStock })
 
     <CustomTooltip text="Ver imagen del producto">
       <CustomButton onClick={() => onOpenStock({ ...row, showImage: true })} disabled={!row.product.image}>
-        <RemoveRedEyeOutlinedIcon />
+        <ViewActionIcon />
       </CustomButton>
     </CustomTooltip>
   </>

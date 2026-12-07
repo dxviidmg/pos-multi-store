@@ -13,7 +13,7 @@ import { getStockVerificationDashboard } from "../../../api/dashboards";
 import WarningOutlinedIcon from "@mui/icons-material/WarningOutlined";
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import InventoryOutlinedIcon from "@mui/icons-material/InventoryOutlined";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import { DownloadActionIcon } from "../../ui/Icons/actionIcons";
 import DashboardHeader from "./DashboardHeader";
 
 const TITLE = "Verificación de stock";
@@ -103,7 +103,7 @@ const StockVerificationDashboard = () => {
       <Box className="card" sx={{ mb: 0 }}>
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
           <Typography variant="h6" sx={{ fontWeight: 600 }}>Productos a verificar</Typography>
-          <CustomButton onClick={handleDownload} disabled={!products?.length} startIcon={<DownloadOutlinedIcon />}>
+          <CustomButton onClick={handleDownload} disabled={!products?.length} startIcon={<DownloadActionIcon />}>
             Descargar
           </CustomButton>
         </Box>

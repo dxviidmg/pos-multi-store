@@ -17,10 +17,7 @@ import CustomTooltip from "../../ui/Tooltip";
 import { Grid } from "@mui/material";
 import { TextField } from "../../ui/Field/Field";
 import ChecklistOutlinedIcon from "@mui/icons-material/ChecklistOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
-import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
+import { EditActionIcon, RemoveActionIcon, SaveActionIcon, SendActionIcon } from "../../ui/Icons/actionIcons";
 import PageHeader from "../../ui/PageHeader";
 
 const DistributionList = () => {
@@ -134,7 +131,7 @@ const DistributionList = () => {
                   {isOwner && (
                     <CustomTooltip text="Eliminar distribución">
                       <CustomButton onClick={() => handleDeleteDistribution(row)}>
-                        <DeleteOutlinedIcon />
+                        <RemoveActionIcon />
                       </CustomButton>
                     </CustomTooltip>
                   )}
@@ -149,7 +146,7 @@ const DistributionList = () => {
         <Grid item xs={12} className="card">
           <PageHeader title={`Distribución #${selected.id}`} plain />
 
-          <CustomButton fullWidth onClick={handleSubmit} disabled={submitting} startIcon={<SendOutlinedIcon />} sx={{ mb: 2 }}>
+          <CustomButton fullWidth onClick={handleSubmit} disabled={submitting} startIcon={<SendActionIcon />} sx={{ mb: 2 }}>
             Confirmar distribución
           </CustomButton>
 
@@ -180,19 +177,19 @@ const DistributionList = () => {
                 cell: (row) =>
                   isOwner ? (
                     editingRow === row.product_code ? (
-                      <CustomButton onClick={() => handleSaveClick(row)} startIcon={<SaveOutlinedIcon />}>
+                      <CustomButton onClick={() => handleSaveClick(row)} startIcon={<SaveActionIcon />}>
                         Guardar
                       </CustomButton>
                     ) : (
                       <>
                         <CustomTooltip text="Editar cantidad">
                           <CustomButton onClick={() => handleEditClick(row)}>
-                            <EditOutlinedIcon />
+                            <EditActionIcon />
                           </CustomButton>
                         </CustomTooltip>
                         <CustomTooltip text="Eliminar producto">
                           <CustomButton onClick={() => handleDeleteTransfer(row)}>
-                            <DeleteOutlinedIcon />
+                            <RemoveActionIcon />
                           </CustomButton>
                         </CustomTooltip>
                       </>

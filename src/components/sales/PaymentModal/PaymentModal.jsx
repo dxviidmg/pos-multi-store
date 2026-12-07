@@ -1,9 +1,8 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Box, Grid, Alert, IconButton, Typography, useMediaQuery, useTheme } from "@mui/material";
-import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
+import { CloseActionIcon, SwapActionIcon } from "../../ui/Icons/actionIcons";
 import PersonAddOutlinedIcon from "@mui/icons-material/PersonAddOutlined";
-import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
 import { selectCart, selectMovementType, selectClient } from "../../../redux/cart/selectors";
 import { cleanCart, removeClientFromCart } from "../../../redux/cart/cartActions";
 import CustomModal, { ModalBody } from "../../ui/Modal/Modal";
@@ -230,7 +229,7 @@ const PaymentModal = ({ isOpen, onClose }) => {
             </Grid>
             {!isMobile && (
               <Grid item xs={12} md={6}>
-                <CustomButton fullWidth onClick={() => setHideExchange((prev) => !prev)} startIcon={<SwapHorizOutlinedIcon />}>
+                <CustomButton fullWidth onClick={() => setHideExchange((prev) => !prev)} startIcon={<SwapActionIcon />}>
                   Intercambio de mercancia
                 </CustomButton>
               </Grid>
@@ -286,7 +285,7 @@ const PaymentModal = ({ isOpen, onClose }) => {
                 <Typography variant="h5" sx={{ fontSize: "1.375rem", fontWeight: 700 }}>{title}</Typography>
                 <CustomTooltip text="Cerrar" position="left">
                   <IconButton onClick={onClose} size="small" aria-label="Cerrar">
-                    <CloseOutlinedIcon />
+                    <CloseActionIcon />
                   </IconButton>
                 </CustomTooltip>
               </Box>

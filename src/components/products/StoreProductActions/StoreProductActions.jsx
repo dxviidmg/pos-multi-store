@@ -1,9 +1,7 @@
 import React, { memo } from "react";
 import CustomButton from "../../ui/Button/Button";
 import CustomTooltip from "../../ui/Tooltip";
-import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
-import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
-import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
+import { AdjustActionIcon, HistoryActionIcon, SendActionIcon } from "../../ui/Icons/actionIcons";
 import { useUser } from "../../../context/UserContext";
 import { isOwner, isSeller } from "../../../constants/routeAccess";
 
@@ -19,21 +17,21 @@ const StoreProductActions = ({ row, onAdjust, onLogs, onRequest }) => {
       {owner && (
         <CustomTooltip text="Ajustar cantidad">
           <CustomButton onClick={() => onAdjust(row)}>
-            <TuneOutlinedIcon />
+            <AdjustActionIcon />
           </CustomButton>
         </CustomTooltip>
       )}
       {!isSeller(user) && (
         <CustomTooltip text="Movimientos de stock">
           <CustomButton onClick={() => onLogs(row)}>
-            <HistoryOutlinedIcon />
+            <HistoryActionIcon />
           </CustomButton>
         </CustomTooltip>
       )}
       {!owner && (
         <CustomTooltip text="Solicitar ajuste de stock">
           <CustomButton onClick={() => onRequest(row)}>
-            <SendOutlinedIcon />
+            <SendActionIcon />
           </CustomButton>
         </CustomTooltip>
       )}
