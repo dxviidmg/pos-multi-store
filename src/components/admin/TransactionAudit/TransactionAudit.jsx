@@ -4,7 +4,7 @@ import CustomButton from "../../ui/Button/Button";
 import { getAudit, getStockAudit } from "../../../api/audit";
 import { CustomSpinner } from "../../ui/Spinner/Spinner";
 import { Grid } from "@mui/material";
-import AssessmentIcon from "@mui/icons-material/Assessment";
+import AssessmentOutlinedIcon from "@mui/icons-material/AssessmentOutlined";
 import { getFormattedDate } from "../../../utils/date";
 import { showRequestError } from "../../../utils/alerts";
 import PageHeader from "../../ui/PageHeader";
@@ -61,12 +61,12 @@ const TransactionAudit = () => {
             itemProps={DATE_ITEM_PROPS}
           />
           <Grid item xs={12} md={6}>
-            <CustomButton fullWidth onClick={() => runAudit(getAudit)} startIcon={<AssessmentIcon />}>
+            <CustomButton fullWidth onClick={() => runAudit(getAudit)} startIcon={<AssessmentOutlinedIcon />}>
               Auditar ventas y logs
             </CustomButton>
           </Grid>
           <Grid item xs={12} md={6}>
-            <CustomButton fullWidth onClick={() => runAudit(getStockAudit)} startIcon={<AssessmentIcon />}>
+            <CustomButton fullWidth onClick={() => runAudit(getStockAudit)} startIcon={<AssessmentOutlinedIcon />}>
               Auditar stock
             </CustomButton>
           </Grid>

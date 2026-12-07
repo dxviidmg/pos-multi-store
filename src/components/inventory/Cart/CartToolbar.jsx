@@ -1,8 +1,6 @@
 import React from "react";
 import { Box, Grid, Typography } from "@mui/material";
-import PaymentIcon from "@mui/icons-material/Payment";
-import SendIcon from "@mui/icons-material/Send";
-import AddCircleIcon from "@mui/icons-material/AddCircle";
+import { AddActionIcon, PayActionIcon, SendActionIcon } from "../../ui/Icons/actionIcons";
 import CustomButton from "../../ui/Button/Button";
 import StoreSelect from "../../ui/StoreSelect/StoreSelect";
 import ViewModeToggle from "../../ui/ViewModeToggle/ViewModeToggle";
@@ -72,7 +70,7 @@ const CartToolbar = ({
             </Box>
           </Grid>
           <Grid item xs={12} md={4}>
-            <CustomButton fullWidth onClick={onCharge} startIcon={<PaymentIcon />} sx={isMobile ? MOBILE_CHARGE_SX : { py: 1.2, fontSize: "0.875rem" }}>
+            <CustomButton fullWidth onClick={onCharge} startIcon={<PayActionIcon />} sx={isMobile ? MOBILE_CHARGE_SX : { py: 1.2, fontSize: "0.875rem" }}>
               Ir a cobrar (Ctrl+P)
             </CustomButton>
           </Grid>
@@ -107,7 +105,7 @@ const CartToolbar = ({
               onClick={isTransfer ? onSubmitTransfer : onSubmitDistribution}
               disabled={!destination.isDestinationConfirmed}
               fullWidth
-              startIcon={<SendIcon />}
+              startIcon={<SendActionIcon />}
             >
               {isTransfer ? "Transferir" : "Distribuir"}
             </CustomButton>
@@ -124,7 +122,7 @@ const CartToolbar = ({
           )}
           <Grid item xs={12} md={8} />
           <Grid item xs={12} md={3}>
-            <CustomButton fullWidth onClick={onSubmitAddToStock} startIcon={<AddCircleIcon />}>
+            <CustomButton fullWidth onClick={onSubmitAddToStock} startIcon={<AddActionIcon />}>
               Agregar
             </CustomButton>
           </Grid>

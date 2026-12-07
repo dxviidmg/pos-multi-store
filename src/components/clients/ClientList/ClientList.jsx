@@ -3,7 +3,6 @@ import DataTable from "../../ui/DataTable/DataTable";
 import CustomButton from "../../ui/Button/Button";
 import ClientModal from "../ClientModal/ClientModal";
 import DiscountModal from "../DiscountModal/DiscountModal";
-import EditIcon from "@mui/icons-material/Edit";
 import { useUser } from "../../../context/UserContext";
 import { isOwner } from "../../../constants/routeAccess";
 import { getFormattedDate, formatCurrency } from "../../../utils/utils";
@@ -13,8 +12,8 @@ import { useModal } from "../../../hooks/useModal";
 import Grid from "@mui/material/Grid";
 import PageHeader from "../../ui/PageHeader";
 import DateRangeFilter from "../../ui/DateRangeFilter/DateRangeFilter";
-import AddIcon from "@mui/icons-material/Add";
-import DiscountIcon from "@mui/icons-material/Discount";
+import { AddActionIcon, EditActionIcon } from "../../ui/Icons/actionIcons";
+import DiscountOutlinedIcon from "@mui/icons-material/DiscountOutlined";
 
 const ClientList = () => {
   const { user } = useUser();
@@ -51,13 +50,13 @@ const ClientList = () => {
           <Grid container spacing={2}>
             {isOwner(user) && (
               <Grid item xs={12} md={6}>
-                <CustomButton fullWidth onClick={() => discountModal.open()} startIcon={<DiscountIcon />}>
+                <CustomButton fullWidth onClick={() => discountModal.open()} startIcon={<DiscountOutlinedIcon />}>
                   Crear descuento
                 </CustomButton>
               </Grid>
             )}
             <Grid item xs={12} md={6}>
-              <CustomButton fullWidth onClick={() => clientModal.open()} startIcon={<AddIcon />}>
+              <CustomButton fullWidth onClick={() => clientModal.open()} startIcon={<AddActionIcon />}>
                 Nuevo cliente
               </CustomButton>
             </Grid>
@@ -101,7 +100,7 @@ const ClientList = () => {
               cell: (row) => (
                 <CustomTooltip text="Editar cliente">
                   <CustomButton onClick={() => clientModal.open(row)}>
-                    <EditIcon />
+                    <EditActionIcon />
                   </CustomButton>
                 </CustomTooltip>
               ),

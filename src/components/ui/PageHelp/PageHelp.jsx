@@ -1,6 +1,6 @@
 import { memo, useState } from "react";
 import { IconButton, Popover, Typography, Box } from "@mui/material";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineOutlinedIcon from "@mui/icons-material/HelpOutlineOutlined";
 import { useLocation } from "react-router-dom";
 import helpTexts from "../../../constants/helpTexts";
 import CustomTooltip from "../Tooltip";
@@ -16,7 +16,7 @@ const PageHelp = memo(() => {
     <>
       <CustomTooltip text="Ayuda" position="bottom">
         <IconButton color="inherit" onClick={(e) => setAnchorEl(e.currentTarget)} size="small" aria-label="Ayuda">
-          <HelpOutlineIcon />
+          <HelpOutlineOutlinedIcon />
         </IconButton>
       </CustomTooltip>
       <Popover

@@ -16,9 +16,9 @@ import EmptyState from "../../ui/EmptyState/EmptyState";
 import { Grid, Box, Typography } from "@mui/material";
 import { MONTH_NAMES, MONTH_NAMES_SHORT } from "../../../utils/date";
 import { formatCurrency, formatNumber } from "../../../utils/currency";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import StorefrontIcon from "@mui/icons-material/Storefront";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
+import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
+import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 import ChartTypeSelect from "./ChartTypeSelect";
 import DashboardHeader from "./DashboardHeader";
 
@@ -148,20 +148,20 @@ const Dashboard = () => {
 
       {insights && storeComparison.length > 1 && (
         <Grid container spacing={2}>
-          <InsightCard icon={StorefrontIcon} title="Tiendas" best={insights.bestStore} worst={insights.worstStore} />
+          <InsightCard icon={StorefrontOutlinedIcon} title="Tiendas" best={insights.bestStore} worst={insights.worstStore} />
           {isYear && (
-            <InsightCard icon={CalendarMonthIcon} title="Mes" best={insights.bestMonth} worst={insights.worstMonth} />
+            <InsightCard icon={CalendarMonthOutlinedIcon} title="Mes" best={insights.bestMonth} worst={insights.worstMonth} />
           )}
           {isYear && (
-            <InsightCard icon={CalendarMonthIcon} title="Día de la semana" best={insights.bestDayOfWeek} worst={insights.worstDayOfWeek} />
+            <InsightCard icon={CalendarMonthOutlinedIcon} title="Día de la semana" best={insights.bestDayOfWeek} worst={insights.worstDayOfWeek} />
           )}
           {!isYear && (
-            <InsightCard icon={CalendarMonthIcon} title="Día del mes" best={`Día ${insights.bestDay}`} worst={`Día ${insights.worstDay}`} />
+            <InsightCard icon={CalendarMonthOutlinedIcon} title="Día del mes" best={`Día ${insights.bestDay}`} worst={`Día ${insights.worstDay}`} />
           )}
           {!isYear && (
-            <InsightCard icon={CalendarMonthIcon} title="Día de la semana" best={insights.bestDayOfWeek} worst={insights.worstDayOfWeek} />
+            <InsightCard icon={CalendarMonthOutlinedIcon} title="Día de la semana" best={insights.bestDayOfWeek} worst={insights.worstDayOfWeek} />
           )}
-          <InsightCard icon={AccessTimeIcon} title="Horas" best={insights.bestHour} worst={insights.worstHour} />
+          <InsightCard icon={AccessTimeOutlinedIcon} title="Horas" best={insights.bestHour} worst={insights.worstHour} />
         </Grid>
       )}
 

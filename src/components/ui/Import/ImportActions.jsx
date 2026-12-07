@@ -1,8 +1,8 @@
 import React from "react";
 import { Chip } from "@mui/material";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import ErrorIcon from "@mui/icons-material/Error";
-import PublishIcon from "@mui/icons-material/Publish";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import ErrorOutlinedIcon from "@mui/icons-material/ErrorOutlined";
+import PublishOutlinedIcon from "@mui/icons-material/PublishOutlined";
 import CustomButton from "../Button/Button";
 import CustomTooltip from "../Tooltip";
 
@@ -17,16 +17,16 @@ export const ImportValidateButton = ({ onClick, disabled, validationResult }) =>
         fullWidth
         color={hasErrors ? "error" : "primary"}
         startIcon={hasErrors
-          ? <ErrorIcon sx={{ color: "error.main" }} />
-          : <CheckCircleIcon sx={{ color: disabled ? "inherit" : "success.main" }} />
+          ? <ErrorOutlinedIcon sx={{ color: "error.main" }} />
+          : <CheckCircleOutlinedIcon sx={{ color: disabled ? "inherit" : "success.main" }} />
         }
       >
         {validationResult ? (hasErrors ? "Tiene errores" : "Validado") : "Validar"}
       </CustomButton>
       {validationResult && (
         <>
-          <Chip icon={<CheckCircleIcon />} label={`${validationResult.successes} exitosos`} color="success" variant="outlined" />
-          <Chip icon={<ErrorIcon />} label={`${validationResult.errors} con error`} color="error" variant="outlined" />
+          <Chip icon={<CheckCircleOutlinedIcon />} label={`${validationResult.successes} exitosos`} color="success" variant="outlined" />
+          <Chip icon={<ErrorOutlinedIcon />} label={`${validationResult.errors} con error`} color="error" variant="outlined" />
         </>
       )}
     </>
@@ -40,7 +40,7 @@ export const ImportSubmitButton = ({ onClick, canImport }) => (
       onClick={onClick}
       fullWidth
       disabled={!canImport}
-      startIcon={<PublishIcon sx={{ color: canImport ? "success.main" : "inherit" }} />}
+      startIcon={<PublishOutlinedIcon sx={{ color: canImport ? "success.main" : "inherit" }} />}
     >
       Importar
     </CustomButton>

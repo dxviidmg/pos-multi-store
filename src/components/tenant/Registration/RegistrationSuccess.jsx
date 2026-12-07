@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import CustomButton from "../../ui/Button/Button";
 import { successIconSx, primaryButtonSx } from "./Registration.styles";
 
@@ -16,7 +16,7 @@ const credentialsBoxSx = {
 const RegistrationSuccess = ({ ownerUsername, onLogin, onRegisterAnother }) => (
   <Box sx={{ px: 4, py: 4, textAlign: "center" }}>
     <Box sx={successIconSx}>
-      <CheckCircleIcon sx={{ fontSize: 24, color: "success.main" }} />
+      <CheckCircleOutlinedIcon sx={{ fontSize: 24, color: "success.main" }} />
     </Box>
     <Typography variant="h3" sx={{ color: "text.primary", mb: 0.5 }}>
       ¡Listo!

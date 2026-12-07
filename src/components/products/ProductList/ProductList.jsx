@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { Box, Grid, useMediaQuery, useTheme } from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
+import { AddActionIcon } from "../../ui/Icons/actionIcons";
 import DataTable from "../../ui/DataTable/DataTable";
 import CustomButton from "../../ui/Button/Button";
 import PageHeader from "../../ui/PageHeader";
@@ -125,7 +125,7 @@ const ProductList = () => {
       <Grid container>
         <Grid item xs={12} className="card">
           <PageHeader title="Productos">
-            <CustomButton fullWidth onClick={() => openProductCreate({ product: null, showStoreProducts: false })} startIcon={<AddIcon />}>
+            <CustomButton fullWidth onClick={() => openProductCreate({ product: null, showStoreProducts: false })} startIcon={<AddActionIcon />}>
               Nuevo producto
             </CustomButton>
           </PageHeader>

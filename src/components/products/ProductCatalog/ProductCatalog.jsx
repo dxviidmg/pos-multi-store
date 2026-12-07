@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Alert, FormControl, FormControlLabel, Grid, InputLabel, MenuItem, Switch } from "@mui/material";
-import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
+import PictureAsPdfOutlinedIcon from "@mui/icons-material/PictureAsPdfOutlined";
 import DataTable from "../../ui/DataTable/DataTable";
 import CustomButton from "../../ui/Button/Button";
 import { Select, TextField } from "../../ui/Field/Field";
@@ -92,7 +92,7 @@ const ProductCatalog = () => {
         <PageHeader title="Catálogo">
           <CustomButton
             fullWidth
-            startIcon={<PictureAsPdfIcon />}
+            startIcon={<PictureAsPdfOutlinedIcon />}
             onClick={handleDownload}
             disabled={!canDownload || loading || generating}
           >

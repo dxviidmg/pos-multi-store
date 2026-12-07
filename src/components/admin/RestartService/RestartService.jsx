@@ -6,8 +6,8 @@ import { formatTimeFromDate } from "../../../utils/date";
 import { STORAGE_KEYS } from "../../../constants/storageKeys";
 import { readString, removeKey, writeString } from "../../../utils/storage";
 import { Grid, Typography, Alert, Box, Divider } from "@mui/material";
-import RestartAltIcon from "@mui/icons-material/RestartAlt";
-import SyncIcon from "@mui/icons-material/Sync";
+import { SyncActionIcon } from "../../ui/Icons/actionIcons";
+import SyncOutlinedIcon from "@mui/icons-material/SyncOutlined";
 
 const DEPLOY_MINUTES = 3;
 
@@ -60,7 +60,7 @@ function RestartService() {
       <CustomSpinner isLoading={isLoading} />
 
       <Box sx={{ textAlign: "center", mb: 3 }}>
-        <SyncIcon sx={{ fontSize: 48, color: "primary.main", mb: 1 }} />
+        <SyncOutlinedIcon sx={{ fontSize: 48, color: "primary.main", mb: 1 }} />
         <Typography variant="h5" fontWeight={700}>Sincronizar servicio</Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
           Si el sistema está lento, sincroniza para mejorar la velocidad. El proceso tarda aproximadamente {DEPLOY_MINUTES} minutos.
@@ -70,7 +70,7 @@ function RestartService() {
       <Divider sx={{ mb: 3 }} />
 
       <Box sx={{ display: "flex", justifyContent: "center", mb: 3 }}>
-        <CustomButton onClick={handleRedeploy} disabled={!!isDisabled || isLoading} startIcon={<RestartAltIcon />}>
+        <CustomButton onClick={handleRedeploy} disabled={!!isDisabled || isLoading} startIcon={<SyncActionIcon />}>
           {isLoading ? "Sincronizando..." : "Sincronizar ahora"}
         </CustomButton>
       </Box>

@@ -10,8 +10,8 @@ import {
   CircularProgress,
   Alert,
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
+import { CloseActionIcon } from "../Icons/actionIcons";
+import QrCodeScannerOutlinedIcon from "@mui/icons-material/QrCodeScannerOutlined";
 import { alpha } from "@mui/material/styles";
 import CustomTooltip from "../Tooltip";
 
@@ -92,12 +92,12 @@ const BarcodeScanner = ({ open, onClose, onDetected }) => {
     >
       <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", pb: 1 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <QrCodeScannerIcon sx={{ color: "primary.main" }} />
+          <QrCodeScannerOutlinedIcon sx={{ color: "primary.main" }} />
           <Typography fontWeight={600}>Escanear código de barras</Typography>
         </Box>
         <CustomTooltip text="Cerrar" position="bottom">
           <IconButton size="small" onClick={onClose} aria-label="Cerrar">
-            <CloseIcon />
+            <CloseActionIcon />
           </IconButton>
         </CustomTooltip>
       </DialogTitle>

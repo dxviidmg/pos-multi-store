@@ -6,13 +6,11 @@ import { showConfirm, showWarning } from "../../../utils/alerts";
 import { useUser } from "../../../context/UserContext";
 import { isOwner } from "../../../constants/routeAccess";
 import { useCrudMutation } from "../../../hooks/useCrudMutation";
-import EditIcon from "@mui/icons-material/Edit";
 import CustomTooltip from "../../ui/Tooltip";
 import { useModal } from "../../../hooks/useModal";
 import PageHeader from "../../ui/PageHeader";
 import { Grid } from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
-import DeleteIcon from "@mui/icons-material/Delete";
+import { AddActionIcon, EditActionIcon, RemoveActionIcon } from "../../ui/Icons/actionIcons";
 
 /**
  * Listado de catálogos que solo tienen nombre (marcas, departamentos).
@@ -54,7 +52,7 @@ const CatalogList = ({ useData, queryKey, deleteFn, useCreate, useUpdate, labels
 
       <Grid item xs={12} className="card">
         <PageHeader title={labels.title}>
-          <CustomButton fullWidth onClick={() => modal.open()} startIcon={<AddIcon />}>
+          <CustomButton fullWidth onClick={() => modal.open()} startIcon={<AddActionIcon />}>
             {labels.create}
           </CustomButton>
         </PageHeader>
@@ -66,7 +64,7 @@ const CatalogList = ({ useData, queryKey, deleteFn, useCreate, useUpdate, labels
                 fullWidth
                 onClick={handleDelete}
                 disabled={selectedRows.length === 0 || deleteMutation.isPending}
-                startIcon={<DeleteIcon />}
+                startIcon={<RemoveActionIcon />}
               >
                 {labels.deleteSelected}
               </CustomButton>
@@ -89,7 +87,7 @@ const CatalogList = ({ useData, queryKey, deleteFn, useCreate, useUpdate, labels
               cell: (row) => (
                 <CustomTooltip text={`Editar ${labels.singular}`}>
                   <CustomButton onClick={() => modal.open(row)}>
-                    <EditIcon />
+                    <EditActionIcon />
                   </CustomButton>
                 </CustomTooltip>
               ),

@@ -1,14 +1,14 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import InboxIcon from "@mui/icons-material/Inbox";
+import InboxOutlinedIcon from "@mui/icons-material/InboxOutlined";
 import MessageGroupsMenu from "./MessageGroupsMenu";
 
 const renderMenu = (fetchFn) => render(
   <MessageGroupsMenu
-    icon={<InboxIcon />}
+    icon={<InboxOutlinedIcon />}
     title="Movimientos pendientes"
     fetchFn={fetchFn}
     errorMessage="falló"
-    emptyIcon={InboxIcon}
+    emptyIcon={InboxOutlinedIcon}
     emptyText="Sin pendientes"
   />
 );

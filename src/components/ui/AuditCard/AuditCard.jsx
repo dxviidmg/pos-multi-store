@@ -13,16 +13,16 @@ import CustomButton from "../Button/Button";
 import { exportToExcel } from "../../../utils/utils";
 import { logger } from "../../../utils/logger";
 import { showError, showRequestError, SUPPORT_HINT } from "../../../utils/alerts";
-import DownloadIcon from "@mui/icons-material/Download";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import ErrorIcon from "@mui/icons-material/Error";
-import HourglassTopIcon from "@mui/icons-material/HourglassTop";
+import { DownloadActionIcon } from "../Icons/actionIcons";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import ErrorOutlinedIcon from "@mui/icons-material/ErrorOutlined";
+import HourglassTopOutlinedIcon from "@mui/icons-material/HourglassTopOutlined";
 
 const statusConfig = {
-  idle: { color: "default", icon: <HourglassTopIcon />, label: "En espera" },
-  pending: { color: "info", icon: <HourglassTopIcon />, label: "Procesando" },
-  success: { color: "success", icon: <CheckCircleIcon />, label: "Sin problemas" },
-  danger: { color: "error", icon: <ErrorIcon />, label: "Requiere atención" },
+  idle: { color: "default", icon: <HourglassTopOutlinedIcon />, label: "En espera" },
+  pending: { color: "info", icon: <HourglassTopOutlinedIcon />, label: "Procesando" },
+  success: { color: "success", icon: <CheckCircleOutlinedIcon />, label: "Sin problemas" },
+  danger: { color: "error", icon: <ErrorOutlinedIcon />, label: "Requiere atención" },
 };
 
 const AuditCard = ({ title, taskId, syncResult, pollInterval = 7500 }) => {
@@ -134,7 +134,7 @@ const AuditCard = ({ title, taskId, syncResult, pollInterval = 7500 }) => {
           fullWidth
           disabled={!data || data.length === 0}
           onClick={() => exportToExcel(data, title, false)}
-          startIcon={<DownloadIcon />}
+          startIcon={<DownloadActionIcon />}
         >
           Descargar
         </CustomButton>

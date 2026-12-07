@@ -7,11 +7,8 @@ import { colors } from "../../../theme/colors";
 import { useConversions, useDeleteConversion, useApplyConversion } from "../../../hooks/useConversions";
 import { useModal } from "../../../hooks/useModal";
 import ConversionModal from "./ConversionModal";
-import AddIcon from "@mui/icons-material/Add";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
-import SwapHorizIcon from "@mui/icons-material/SwapHoriz";
-import UnarchiveIcon from "@mui/icons-material/Unarchive";
+import { AddActionIcon, EditActionIcon, RemoveActionIcon, SwapActionIcon } from "../../ui/Icons/actionIcons";
+import UnarchiveOutlinedIcon from "@mui/icons-material/UnarchiveOutlined";
 import CustomTooltip from "../../ui/Tooltip";
 import { showConfirm } from "../../../utils/alerts";
 import { useUser } from "../../../context/UserContext";
@@ -81,7 +78,7 @@ const ConversionList = () => {
         cell: (row) => (
           <CustomButton
             onClick={() => handleApply(row)}
-            startIcon={<UnarchiveIcon />}
+            startIcon={<UnarchiveOutlinedIcon />}
             disabled={isApplying}
           >
             Aplicar
@@ -95,12 +92,12 @@ const ConversionList = () => {
           <Box sx={{ display: "flex", gap: 0.5 }}>
             <CustomTooltip text="Editar">
               <CustomButton onClick={() => openModal(row)}>
-                <EditIcon />
+                <EditActionIcon />
               </CustomButton>
             </CustomTooltip>
             <CustomTooltip text="Eliminar">
               <CustomButton onClick={() => handleDelete(row.id)}>
-                <DeleteIcon />
+                <RemoveActionIcon />
               </CustomButton>
             </CustomTooltip>
           </Box>
@@ -117,7 +114,7 @@ const ConversionList = () => {
             <CustomButton
               fullWidth
               onClick={() => modal.open()}
-              startIcon={<AddIcon />}
+              startIcon={<AddActionIcon />}
             >
               Nueva conversión
             </CustomButton>
@@ -137,7 +134,7 @@ const ConversionList = () => {
           progressPending={isLoading}
           noDataComponent={
             <Box sx={{ py: 4, textAlign: "center" }}>
-              <SwapHorizIcon sx={{ fontSize: 48, color: "text.disabled", mb: 1 }} />
+              <SwapActionIcon sx={{ fontSize: 48, color: "text.disabled", mb: 1 }} />
               <Typography variant="body1" color="text.secondary">
                 No hay conversiones configuradas
               </Typography>
@@ -148,7 +145,7 @@ const ConversionList = () => {
                   </Typography>
                   <CustomButton
                     onClick={() => modal.open()}
-                    startIcon={<AddIcon />}
+                    startIcon={<AddActionIcon />}
                   >
                     Crear primera conversión
                   </CustomButton>

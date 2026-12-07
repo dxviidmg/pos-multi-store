@@ -1,5 +1,5 @@
 import React from "react";
-import PrintIcon from "@mui/icons-material/Print";
+import PrintOutlinedIcon from "@mui/icons-material/PrintOutlined";
 import CustomButton from "../../ui/Button/Button";
 import CustomTooltip from "../../ui/Tooltip";
 import { handlePrintTicket } from "../../../utils/print";
@@ -10,7 +10,7 @@ import { handlePrintTicket } from "../../../utils/print";
 const PrintTicketButton = ({ sale }) => (
   <CustomTooltip text="Imprimir ticket">
     <CustomButton onClick={() => handlePrintTicket("ticket", sale)}>
-      <PrintIcon />
+      <PrintOutlinedIcon />
     </CustomButton>
   </CustomTooltip>
 );

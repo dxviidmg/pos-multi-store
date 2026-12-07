@@ -1,12 +1,11 @@
 import React, { memo, useState, useEffect, useRef, useCallback } from "react";
 import { ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
-import NotificationsIcon from "@mui/icons-material/Notifications";
-import SwapHorizIcon from "@mui/icons-material/SwapHoriz";
-import LocalShippingIcon from "@mui/icons-material/LocalShipping";
-import SendIcon from "@mui/icons-material/Send";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
-import InboxIcon from "@mui/icons-material/Inbox";
+import NotificationsOutlinedIcon from "@mui/icons-material/NotificationsOutlined";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import { SendActionIcon, SwapActionIcon } from "../Icons/actionIcons";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import InboxOutlinedIcon from "@mui/icons-material/InboxOutlined";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../../context/UserContext";
 import { getApiWsUrl } from "../../../api/utils";
@@ -25,13 +24,13 @@ const isWithinAllowedHours = () => {
 };
 
 const EVENT_CONFIG = {
-  transfer_created: { icon: <SwapHorizIcon fontSize="small" />, href: "/traspasos/" },
-  transfer_confirmed: { icon: <CheckCircleIcon fontSize="small" color="success" />, href: "/traspasos/" },
-  distribution_created: { icon: <LocalShippingIcon fontSize="small" />, href: "/distribuciones/" },
-  distribution_confirmed: { icon: <CheckCircleIcon fontSize="small" color="success" />, href: "/distribuciones/" },
-  stock_request_created: { icon: <SendIcon fontSize="small" />, href: "/ajustes-inventario/" },
-  stock_request_approved: { icon: <CheckCircleIcon fontSize="small" color="success" />, href: "/ajustes-inventario/" },
-  reservation_created: { icon: <ShoppingCartIcon fontSize="small" />, href: "/ventas/" },
+  transfer_created: { icon: <SwapActionIcon fontSize="small" />, href: "/traspasos/" },
+  transfer_confirmed: { icon: <CheckCircleOutlinedIcon fontSize="small" color="success" />, href: "/traspasos/" },
+  distribution_created: { icon: <LocalShippingOutlinedIcon fontSize="small" />, href: "/distribuciones/" },
+  distribution_confirmed: { icon: <CheckCircleOutlinedIcon fontSize="small" color="success" />, href: "/distribuciones/" },
+  stock_request_created: { icon: <SendActionIcon fontSize="small" />, href: "/ajustes-inventario/" },
+  stock_request_approved: { icon: <CheckCircleOutlinedIcon fontSize="small" color="success" />, href: "/ajustes-inventario/" },
+  reservation_created: { icon: <ShoppingCartOutlinedIcon fontSize="small" />, href: "/ventas/" },
 };
 
 const MULTISTORE_EVENTS = ["transfer_created", "transfer_confirmed", "distribution_created", "distribution_confirmed"];
@@ -40,7 +39,7 @@ const MAX_RECONNECT_ATTEMPTS = 5;
 
 // Mismo formato para mensajes del WebSocket y del respaldo HTTP.
 const buildNotification = (msg) => {
-  const config = EVENT_CONFIG[msg.event] || { icon: <NotificationsIcon fontSize="small" />, href: null };
+  const config = EVENT_CONFIG[msg.event] || { icon: <NotificationsOutlinedIcon fontSize="small" />, href: null };
   return { id: msg.id, icon: config.icon, text: msg.message, storeName: msg.store_name, href: config.href };
 };
 
@@ -136,7 +135,7 @@ const NotificationsMenu = memo(() => {
 
   return (
     <HeaderPopoverMenu
-      icon={<NotificationsIcon />}
+      icon={<NotificationsOutlinedIcon />}
       tooltip="Notificaciones"
       title="Notificaciones"
       badgeCount={seen ? 0 : count}
@@ -148,7 +147,7 @@ const NotificationsMenu = memo(() => {
         </CustomButton>
       )}
       isEmpty={count === 0}
-      emptyIcon={InboxIcon}
+      emptyIcon={InboxOutlinedIcon}
       emptyText="Sin notificaciones"
     >
       {(close) => notifications.map((n) => (

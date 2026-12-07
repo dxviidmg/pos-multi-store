@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { Grid } from "@mui/material";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { BackActionIcon } from "../../ui/Icons/actionIcons";
 import { useLocation, useNavigate } from "react-router-dom";
 import CustomButton from "../../ui/Button/Button";
 import PageHeader from "../../ui/PageHeader";
@@ -27,7 +27,7 @@ const ProductCreate = () => {
     <Grid container>
       <Grid item xs={12} className="card">
         <PageHeader title="Nuevo producto">
-          <CustomButton fullWidth onClick={() => navigate(returnTo)} startIcon={<ArrowBackIcon />}>
+          <CustomButton fullWidth onClick={() => navigate(returnTo)} startIcon={<BackActionIcon />}>
             Regresar
           </CustomButton>
         </PageHeader>
