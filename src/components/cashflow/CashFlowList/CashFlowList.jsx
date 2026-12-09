@@ -14,6 +14,9 @@ import { AddActionIcon, EditActionIcon, RemoveActionIcon } from "../../ui/Icons/
 import PageHeader from "../../ui/PageHeader";
 import { showSuccess, showConfirm, showRequestError } from "../../../utils/alerts";
 
+// El corte de caja identifica las devoluciones por este concepto (el backend no deja modificarlas)
+const isRefund = (row) => row.concept.startsWith("Devolución");
+
 const CashFlowList = () => {
   const [cashFlow, setCashFlow] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -116,7 +119,7 @@ const CashFlowList = () => {
             { name: "Usuario", selector: (row) => row.user_username },
             ...(isOwner(user) ? [{
               name: "Acciones",
-              cell: (row) => (
+              cell: (row) => !isRefund(row) && (
                 <>
                   <CustomTooltip text="Editar movimiento">
                     <CustomButton onClick={() => cashFlowModal.open(row)}>
