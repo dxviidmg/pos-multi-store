@@ -135,6 +135,8 @@ export const useSearchProductController = (inputRef) => {
     // Al ejecutar la búsqueda final (Enter/lupa) se cierra el desplegable de sugerencias.
     setSuggestionsOpen(false);
     setHighlightedIndex(-1);
+    // Sin texto el backend devuelve todo el catálogo y el navegador se congela al pintarlo
+    if (!query.trim()) return;
     // "visual" usa el mismo parámetro de API que "q" (por marca o nombre)
     const apiParam = queryType === QUERY_TYPES.CODE ? QUERY_TYPES.CODE : QUERY_TYPES.NAME;
     try {
