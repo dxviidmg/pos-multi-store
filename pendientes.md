@@ -2,6 +2,10 @@
 
 ## Backend
 
+### `GET /api/store-product/?q=` vacío devuelve todo el catálogo
+
+El límite de resultados solo se aplica cuando `q` trae texto (`products/views.py`, `StoreProductViewSet.get_queryset`). Con `q` vacío respondió 3.3 MB en staging y la pantalla Vender se congeló. El frontend ya no envía esa petición; falta aplicar el límite en el backend como respaldo.
+
 ### Liquidar un apartado no lo convierte en venta
 
 - **Dónde:** `PATCH /api/sale/{id}` (lo llama `updateSale` en `src/api/sales.js:74`, desde `src/components/sales/PaymentEditModal/PaymentEditModal.jsx:64`).
